@@ -369,7 +369,7 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
       {/* Live Over-by-Over Momentum Bar Chart */}
       {active && active.overTotals.length > 0 && (
         <div className="mt-3 rounded-2xl border border-emerald-500/15 bg-black/35 px-3 py-2.5">
-          <div className="mb-1.5 flex items-center justify-between text-[10px]">
+          <div className="mb-2 flex items-center justify-between text-[10px]">
             <span className="font-semibold uppercase tracking-wider text-emerald-200/60">
               Innings {active.innings} Momentum (runs/over)
             </span>
@@ -377,17 +377,17 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
               {active.overs} / {scoreboard?.oversPerInnings} ov
             </span>
           </div>
-          <div className="flex h-12 items-end gap-2">
+          <div className="flex items-end gap-2">
             {active.overTotals.map((ot) => {
               const pct = Math.max(12, Math.round((ot.runs / maxOverRuns) * 100));
               const hasWicket = ot.wickets > 0;
               return (
                 <div key={ot.over} className="group flex flex-1 flex-col items-center gap-1">
-                  <span className="text-[10px] font-bold text-emerald-50 tabular-nums">
+                  <span className="text-[10px] font-bold leading-none text-emerald-50 tabular-nums">
                     {ot.runs}
                     {hasWicket && <span className="ml-0.5 text-red-400">•</span>}
                   </span>
-                  <div className="relative h-7 w-full overflow-hidden rounded-t-lg bg-white/5">
+                  <div className="relative h-8 w-full overflow-hidden rounded-t-lg bg-white/5">
                     <div
                       className={`absolute inset-x-0 bottom-0 rounded-t-lg transition-all duration-500 ${
                         hasWicket
@@ -399,7 +399,7 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
                       style={{ height: `${pct}%` }}
                     />
                   </div>
-                  <span className="text-[9px] text-emerald-200/50 tabular-nums">Ov {ot.over}</span>
+                  <span className="text-[9px] leading-none text-emerald-200/50 tabular-nums">Ov {ot.over}</span>
                 </div>
               );
             })}
