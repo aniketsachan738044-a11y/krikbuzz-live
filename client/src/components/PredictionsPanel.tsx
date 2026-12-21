@@ -103,21 +103,21 @@ export function PredictionsPanel({
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <h2 className="flex items-center gap-1.5 text-sm font-bold text-white">
-              <Target className="h-4 w-4 shrink-0 text-emerald-400" />
+              <Target className="h-4 w-4 shrink-0 text-white" />
               <span className="truncate">Predict Next Over</span>
             </h2>
-            <p className="mt-0.5 text-[11px] text-emerald-200/60">
-              Exact: <strong className="text-emerald-300">10 pts</strong> · Adjacent: <strong className="text-amber-300">3 pts</strong>
+            <p className="mt-0.5 text-[11px] text-zinc-400">
+              Exact: <strong className="text-zinc-100">10 pts</strong> · Adjacent: <strong className="text-amber-300">3 pts</strong>
             </p>
           </div>
           {!roundEnded && (
-            <span className="shrink-0 whitespace-nowrap rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300 tabular-nums">
+            <span className="shrink-0 whitespace-nowrap rounded-full border border-white/30 bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-zinc-100 tabular-nums">
               Inn {targetInnings} · Ov {targetOver}
             </span>
           )}
         </div>
         {!roundEnded && scoreboard && targetOver > scoreboard.currentOverNumber && (
-          <p className="mt-2 inline-flex items-center gap-1 rounded-lg border border-white/10 bg-black/30 px-2 py-0.5 text-[10px] text-emerald-200/65 tabular-nums">
+          <p className="mt-2 inline-flex items-center gap-1 rounded-lg border border-white/10 bg-black/30 px-2 py-0.5 text-[10px] text-zinc-300 tabular-nums">
             <Lock className="h-2.5 w-2.5 text-amber-300" />
             Over {scoreboard.currentOverNumber} locked (in progress)
           </p>
@@ -129,13 +129,13 @@ export function PredictionsPanel({
             <span>Match finished — next match starts automatically in a few seconds!</span>
           </div>
         ) : existingForTarget ? (
-          <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-3 text-xs text-emerald-100">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+          <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-white/30 bg-white/[0.07] p-3 text-xs text-zinc-200">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-white" />
             <div>
               <p className="font-semibold text-white">
                 Predicted <strong>{existingForTarget.bucket}</strong> runs for Inn {targetInnings}, Over {targetOver}
               </p>
-              <p className="text-[11px] text-emerald-200/65">
+              <p className="text-[11px] text-zinc-300">
                 Auto-scores right when the over finishes. One prediction per over.
               </p>
             </div>
@@ -148,14 +148,14 @@ export function PredictionsPanel({
                   key={b.value}
                   type="button"
                   onClick={() => setSelectedBucket(b.value)}
-                  className={`rounded-xl border px-2 py-2.5 text-center transition focus:outline-none focus:ring-2 focus:ring-emerald-400 ${
+                  className={`rounded-xl border px-2 py-2.5 text-center transition focus:outline-none focus:ring-2 focus:ring-white/60 ${
                     selectedBucket === b.value
-                      ? 'border-emerald-400 bg-emerald-500/25 text-white shadow-md shadow-emerald-950/50'
-                      : 'border-emerald-500/15 bg-black/35 text-emerald-100/80 hover:border-emerald-400/40'
+                      ? 'border-white/40 bg-white/20 text-white shadow-md shadow-black/60'
+                      : 'border-white/15 bg-black/35 text-zinc-200 hover:border-white/40'
                   }`}
                 >
                   <div className="text-sm font-extrabold tabular-nums">{b.label}</div>
-                  <div className="text-[10px] text-emerald-200/60">{b.hint}</div>
+                  <div className="text-[10px] text-zinc-400">{b.hint}</div>
                 </button>
               ))}
             </div>
@@ -164,7 +164,7 @@ export function PredictionsPanel({
               type="button"
               disabled={submitting}
               onClick={() => void submit()}
-              className="btn-3d mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-emerald-400 to-emerald-500 py-2.5 text-xs font-extrabold text-emerald-950 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+              className="btn-3d mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-white to-zinc-200 py-2.5 text-xs font-extrabold text-zinc-950 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-zinc-300"
             >
               {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               {user ? `Lock Prediction (${selectedBucket} runs)` : 'Sign in to Predict'}
@@ -177,7 +177,7 @@ export function PredictionsPanel({
             role="alert"
             className={`mt-2.5 rounded-xl px-3 py-2 text-xs ${
               feedback.kind === 'ok'
-                ? 'border border-emerald-400/30 bg-emerald-500/10 text-emerald-200'
+                ? 'border border-white/30 bg-white/[0.07] text-zinc-400'
                 : 'border border-red-400/30 bg-red-500/10 text-red-200'
             }`}
           >
@@ -187,26 +187,26 @@ export function PredictionsPanel({
       </TiltCard3D>
 
       {/* Live Leaderboard */}
-      <div className="overflow-hidden rounded-2xl border border-emerald-500/15 bg-[#0c1a14]/90">
-        <div className="flex items-center justify-between border-b border-emerald-500/15 px-4 py-2.5">
-          <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-200">
+      <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#141418]/90">
+        <div className="flex items-center justify-between border-b border-white/15 px-4 py-2.5">
+          <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-400">
             <Award className="h-4 w-4 text-amber-400" />
             Live Leaderboard
           </h3>
-          <span className="text-[10px] text-emerald-200/50">{leaderboard.length} fans</span>
+          <span className="text-[10px] text-zinc-400">{leaderboard.length} fans</span>
         </div>
 
         {leaderboard.length === 0 ? (
-          <p className="px-4 py-6 text-center text-xs text-emerald-200/50">
+          <p className="px-4 py-6 text-center text-xs text-zinc-400">
             No predictions yet — be the first to top the board!
           </p>
         ) : (
-          <div className="divide-y divide-emerald-500/10">
+          <div className="divide-y divide-white/10">
             {leaderboard.slice(0, 10).map((entry) => (
               <div
                 key={entry.userId}
                 className={`flex items-center justify-between px-4 py-2.5 text-xs ${
-                  user?.id === entry.userId ? 'bg-emerald-500/10' : ''
+                  user?.id === entry.userId ? 'bg-white/[0.07]' : ''
                 }`}
               >
                 <div className="flex min-w-0 items-center gap-2.5">
@@ -218,7 +218,7 @@ export function PredictionsPanel({
                           ? 'bg-slate-300 text-slate-950'
                           : entry.rank === 3
                             ? 'bg-orange-400 text-slate-950'
-                            : 'bg-white/10 text-emerald-100/80'
+                            : 'bg-white/10 text-zinc-200'
                     }`}
                   >
                     {entry.rank}
@@ -227,16 +227,16 @@ export function PredictionsPanel({
                     <p className="truncate font-semibold text-white">
                       {entry.name}
                       {user?.id === entry.userId && (
-                        <span className="ml-1 text-[10px] text-emerald-300">(you)</span>
+                        <span className="ml-1 text-[10px] text-zinc-100">(you)</span>
                       )}
                     </p>
-                    <p className="text-[10px] text-emerald-200/55 tabular-nums">
+                    <p className="text-[10px] text-zinc-400 tabular-nums">
                       {entry.exactHits} exact · {entry.nearHits} close · {entry.scoredPredictions}/{entry.totalPredictions} scored
                     </p>
                   </div>
                 </div>
-                <span className="font-[family-name:var(--font-display)] text-sm font-bold text-emerald-300 tabular-nums">
-                  {entry.points} <span className="text-[10px] font-normal text-emerald-200/60">pts</span>
+                <span className="font-[family-name:var(--font-display)] text-sm font-bold text-zinc-100 tabular-nums">
+                  {entry.points} <span className="text-[10px] font-normal text-zinc-400">pts</span>
                 </span>
               </div>
             ))}
@@ -246,18 +246,18 @@ export function PredictionsPanel({
 
       {/* My Recent Predictions */}
       {myPredictions.length > 0 && (
-        <div className="overflow-hidden rounded-2xl border border-emerald-500/15 bg-[#0c1a14]/90">
-          <div className="border-b border-emerald-500/15 px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-emerald-200/55">
+        <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#141418]/90">
+          <div className="border-b border-white/15 px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
             Your Predictions
           </div>
-          <div className="divide-y divide-emerald-500/10">
+          <div className="divide-y divide-white/10">
             {myPredictions.slice(0, 6).map((p) => (
               <div key={p.id} className="flex items-center justify-between px-4 py-2 text-xs tabular-nums">
                 <div>
                   <span className="font-semibold text-white">
                     R{p.round} · I{p.innings} Ov {p.overNumber}
                   </span>
-                  <span className="ml-2 rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-emerald-100">
+                  <span className="ml-2 rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-zinc-200">
                     Pick: {p.bucket}
                   </span>
                 </div>
@@ -265,16 +265,16 @@ export function PredictionsPanel({
                   <span
                     className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                       p.pointsAwarded === 10
-                        ? 'bg-emerald-500/20 text-emerald-300'
+                        ? 'bg-white/15 text-zinc-100'
                         : p.pointsAwarded === 3
                           ? 'bg-amber-500/20 text-amber-300'
-                          : 'bg-white/10 text-emerald-200/60'
+                          : 'bg-white/10 text-zinc-400'
                     }`}
                   >
                     Actual {p.actualRuns} ({p.actualBucket}) · +{p.pointsAwarded} pts
                   </span>
                 ) : (
-                  <span className="text-[10px] text-emerald-200/50">Pending</span>
+                  <span className="text-[10px] text-zinc-400">Pending</span>
                 )}
               </div>
             ))}

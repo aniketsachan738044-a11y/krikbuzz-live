@@ -13,8 +13,8 @@ function outcomeStyle(ball: BallRecord): string {
   if (ball.runsOffBat === 6) return 'bg-sky-500 text-slate-950 border-sky-300';
   if (ball.runsOffBat === 4) return 'bg-amber-400 text-slate-950 border-amber-200';
   if (ball.extraType) return 'bg-violet-500/25 text-violet-200 border-violet-400/40';
-  if (ball.totalRuns === 0) return 'bg-white/5 text-emerald-100/60 border-white/10';
-  return 'bg-emerald-500/20 text-emerald-200 border-emerald-400/35';
+  if (ball.totalRuns === 0) return 'bg-white/5 text-zinc-200/60 border-white/10';
+  return 'bg-white/15 text-zinc-400 border-white/35';
 }
 
 export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
@@ -32,14 +32,14 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
     <section aria-label="Live commentary and scorecard" className="space-y-3">
       {/* Sub-navigation */}
       <div className="flex items-center justify-between gap-2">
-        <div className="inline-flex rounded-xl border border-emerald-500/15 bg-black/35 p-1">
+        <div className="inline-flex rounded-xl border border-white/15 bg-black/35 p-1">
           <button
             type="button"
             onClick={() => setSubTab('feed')}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
               subTab === 'feed'
-                ? 'bg-emerald-500 text-emerald-950'
-                : 'text-emerald-200/70 hover:text-white'
+                ? 'bg-zinc-100 text-zinc-950'
+                : 'text-zinc-300 hover:text-white'
             }`}
           >
             Ball-by-Ball
@@ -49,14 +49,14 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
             onClick={() => setSubTab('scorecard')}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
               subTab === 'scorecard'
-                ? 'bg-emerald-500 text-emerald-950'
-                : 'text-emerald-200/70 hover:text-white'
+                ? 'bg-zinc-100 text-zinc-950'
+                : 'text-zinc-300 hover:text-white'
             }`}
           >
             Full Scorecard
           </button>
         </div>
-        <span className="text-[11px] text-emerald-200/50 tabular-nums">
+        <span className="text-[11px] text-zinc-400 tabular-nums">
           {feedBalls.length} balls loaded
         </span>
       </div>
@@ -67,7 +67,7 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
           {summaries.slice(0, 2).map((sum) => (
             <article
               key={`${sum.round}-${sum.innings}`}
-              className="rounded-2xl border border-amber-400/30 bg-gradient-to-br from-amber-500/10 to-[#0e1f18] p-3.5 shadow-md"
+              className="rounded-2xl border border-amber-400/30 bg-gradient-to-br from-amber-500/10 to-[#18181c] p-3.5 shadow-md"
             >
               <div className="mb-1.5 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
@@ -81,7 +81,7 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
               <p className="text-sm font-semibold text-white">{sum.headline}</p>
               <ul className="mt-2 space-y-1">
                 {sum.highlights.map((h, i) => (
-                  <li key={i} className="flex items-start gap-2 text-xs text-emerald-100/85">
+                  <li key={i} className="flex items-start gap-2 text-xs text-zinc-200">
                     <Flame className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
                     <span>{h}</span>
                   </li>
@@ -95,9 +95,9 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
       {subTab === 'feed' ? (
         <div className="space-y-2">
           {feedBalls.length === 0 ? (
-            <div className="rounded-2xl border border-emerald-500/15 bg-[#0d1c15] p-8 text-center">
-              <p className="text-sm font-medium text-emerald-100/80">Waiting for the first delivery…</p>
-              <p className="mt-1 text-xs text-emerald-200/50">
+            <div className="rounded-2xl border border-white/15 bg-[#141418] p-8 text-center">
+              <p className="text-sm font-medium text-zinc-200">Waiting for the first delivery…</p>
+              <p className="mt-1 text-xs text-zinc-400">
                 New balls stream live here every few seconds.
               </p>
             </div>
@@ -106,7 +106,7 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
               <article
                 key={ball.seq}
                 className={`card-3d card-3d-hover rounded-2xl p-3 ${
-                  idx === 0 ? '!border-emerald-400/50 animate-ball-pop' : ''
+                  idx === 0 ? '!border-white/40 animate-ball-pop' : ''
                 }`}
               >
                 <div className="flex items-start gap-3">
@@ -116,15 +116,15 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
                     >
                       {ball.displayLabel}
                     </span>
-                    <span className="text-[10px] font-semibold text-emerald-200/55 tabular-nums">
+                    <span className="text-[10px] font-semibold text-zinc-400 tabular-nums">
                       {ball.overDisplay}
                     </span>
                   </div>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-1">
-                      <p className="text-xs font-semibold text-emerald-50">
-                        {ball.bowler} <span className="font-normal text-emerald-200/55">to</span> {ball.batter}
+                      <p className="text-xs font-semibold text-zinc-100">
+                        {ball.bowler} <span className="font-normal text-zinc-400">to</span> {ball.batter}
                       </p>
                       <div className="flex items-center gap-1.5">
                         {ball.commentarySource === 'ai' && (
@@ -133,10 +133,10 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
                             AI
                           </span>
                         )}
-                        <span className="text-[10px] text-emerald-200/40 tabular-nums">#{ball.seq}</span>
+                        <span className="text-[10px] text-zinc-500 tabular-nums">#{ball.seq}</span>
                       </div>
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-emerald-100/80 sm:text-[13px]">
+                    <p className="mt-1 text-xs leading-relaxed text-zinc-200 sm:text-[13px]">
                       {ball.commentary}
                     </p>
                     {!ball.isLegal && (
@@ -155,14 +155,14 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
           {scoreboard?.innings.map((inn) => (
             <div
               key={inn.innings}
-              className="overflow-hidden rounded-2xl border border-emerald-500/15 bg-[#0c1a14]/90"
+              className="overflow-hidden rounded-2xl border border-white/15 bg-[#141418]/90"
             >
-              <div className="flex items-center justify-between border-b border-emerald-500/15 bg-emerald-500/5 px-4 py-2.5">
+              <div className="flex items-center justify-between border-b border-white/15 bg-white/[0.04] px-4 py-2.5">
                 <h3 className="text-sm font-bold text-white">
                   {inn.battingTeam}{' '}
-                  <span className="ml-1 font-normal text-emerald-200/65">Innings {inn.innings}</span>
+                  <span className="ml-1 font-normal text-zinc-300">Innings {inn.innings}</span>
                 </h3>
-                <span className="text-sm font-bold text-emerald-300 tabular-nums">
+                <span className="text-sm font-bold text-zinc-100 tabular-nums">
                   {inn.runs}/{inn.wickets} ({inn.overs})
                 </span>
               </div>
@@ -170,7 +170,7 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
               {/* Batting table */}
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-emerald-500/10 text-[10px] uppercase tracking-wider text-emerald-200/50">
+                  <thead className="border-b border-white/10 text-[10px] uppercase tracking-wider text-zinc-400">
                     <tr>
                       <th className="px-4 py-2">Batter</th>
                       <th className="px-2 py-2 text-right">R</th>
@@ -180,32 +180,32 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
                       <th className="px-4 py-2 text-right">SR</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-emerald-500/10 tabular-nums">
+                  <tbody className="divide-y divide-white/10 tabular-nums">
                     {inn.batters.length === 0 ? (
                       <tr>
-                        <td colSpan={6} className="px-4 py-4 text-center text-emerald-200/45">
+                        <td colSpan={6} className="px-4 py-4 text-center text-zinc-500">
                           No batters yet.
                         </td>
                       </tr>
                     ) : (
                       inn.batters.map((b) => (
-                        <tr key={b.name} className="hover:bg-emerald-500/5">
+                        <tr key={b.name} className="hover:bg-white/[0.04]">
                           <td className="px-4 py-2">
-                            <p className="font-medium text-emerald-50">
+                            <p className="font-medium text-zinc-100">
                               {b.name}
                               {!b.out && inn.striker === b.name && (
-                                <span className="ml-1 text-emerald-400">*</span>
+                                <span className="ml-1 text-white">*</span>
                               )}
                             </p>
-                            <p className="text-[10px] text-emerald-200/50">
+                            <p className="text-[10px] text-zinc-400">
                               {b.out ? b.dismissal : 'not out'}
                             </p>
                           </td>
                           <td className="px-2 py-2 text-right font-bold text-white">{b.runs}</td>
-                          <td className="px-2 py-2 text-right text-emerald-200/75">{b.balls}</td>
-                          <td className="px-2 py-2 text-right text-emerald-200/75">{b.fours}</td>
-                          <td className="px-2 py-2 text-right text-emerald-200/75">{b.sixes}</td>
-                          <td className="px-4 py-2 text-right text-emerald-200/75">{b.strikeRate}</td>
+                          <td className="px-2 py-2 text-right text-zinc-300">{b.balls}</td>
+                          <td className="px-2 py-2 text-right text-zinc-300">{b.fours}</td>
+                          <td className="px-2 py-2 text-right text-zinc-300">{b.sixes}</td>
+                          <td className="px-4 py-2 text-right text-zinc-300">{b.strikeRate}</td>
                         </tr>
                       ))
                     )}
@@ -214,7 +214,7 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
               </div>
 
               {/* Extras footer */}
-              <div className="flex flex-wrap justify-between gap-2 border-t border-emerald-500/10 bg-black/20 px-4 py-2 text-[11px] text-emerald-200/70 tabular-nums">
+              <div className="flex flex-wrap justify-between gap-2 border-t border-white/10 bg-black/20 px-4 py-2 text-[11px] text-zinc-300 tabular-nums">
                 <span>
                   Extras: <strong className="text-white">{inn.extras}</strong> (wd {inn.wides}, nb {inn.noBalls})
                 </span>
@@ -225,9 +225,9 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
 
               {/* Bowling table */}
               {inn.bowlers.length > 0 && (
-                <div className="overflow-x-auto border-t border-emerald-500/15">
+                <div className="overflow-x-auto border-t border-white/15">
                   <table className="w-full text-left text-xs">
-                    <thead className="border-b border-emerald-500/10 text-[10px] uppercase tracking-wider text-emerald-200/50">
+                    <thead className="border-b border-white/10 text-[10px] uppercase tracking-wider text-zinc-400">
                       <tr>
                         <th className="px-4 py-2">Bowler</th>
                         <th className="px-2 py-2 text-right">O</th>
@@ -236,14 +236,14 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
                         <th className="px-4 py-2 text-right">Econ</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-emerald-500/10 tabular-nums">
+                    <tbody className="divide-y divide-white/10 tabular-nums">
                       {inn.bowlers.map((bw) => (
-                        <tr key={bw.name} className="hover:bg-emerald-500/5">
-                          <td className="px-4 py-2 font-medium text-emerald-50">{bw.name}</td>
-                          <td className="px-2 py-2 text-right text-emerald-200/75">{bw.overs}</td>
-                          <td className="px-2 py-2 text-right text-emerald-200/75">{bw.runs}</td>
+                        <tr key={bw.name} className="hover:bg-white/[0.04]">
+                          <td className="px-4 py-2 font-medium text-zinc-100">{bw.name}</td>
+                          <td className="px-2 py-2 text-right text-zinc-300">{bw.overs}</td>
+                          <td className="px-2 py-2 text-right text-zinc-300">{bw.runs}</td>
                           <td className="px-2 py-2 text-right font-bold text-amber-300">{bw.wickets}</td>
-                          <td className="px-4 py-2 text-right text-emerald-200/75">{bw.economy}</td>
+                          <td className="px-4 py-2 text-right text-zinc-300">{bw.economy}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -253,15 +253,15 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
 
               {/* Over-by-over summary */}
               {inn.overTotals.length > 0 && (
-                <div className="border-t border-emerald-500/15 px-4 py-2.5">
-                  <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-200/50">
+                <div className="border-t border-white/15 px-4 py-2.5">
+                  <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
                     Over Breakdown
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {inn.overTotals.map((ot) => (
                       <span
                         key={ot.over}
-                        className="rounded-lg border border-emerald-500/15 bg-black/35 px-2.5 py-1 text-[11px] text-emerald-100 tabular-nums"
+                        className="rounded-lg border border-white/15 bg-black/35 px-2.5 py-1 text-[11px] text-zinc-200 tabular-nums"
                       >
                         Ov {ot.over}: <strong>{ot.runs}</strong>/{ot.wickets}
                       </span>

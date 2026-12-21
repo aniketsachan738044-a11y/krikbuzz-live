@@ -27,8 +27,8 @@ function getTrajectory(ball: BallRecord | null): {
   if (!ball) {
     return {
       path: 'M 200 185 Q 200 110 200 62',
-      color: '#34d399',
-      glow: 'rgba(52,211,153,0.75)',
+      color: '#e4e4e7',
+      glow: 'rgba(244,244,245,0.8)',
       badge: null,
       badgeStyle: '',
       duration: '1.1s',
@@ -85,10 +85,10 @@ function getTrajectory(ball: BallRecord | null): {
   const offset = ((ball.seq * 37) % 140) - 70;
   return {
     path: `M 200 185 Q 200 126 200 74 Q ${200 + offset / 2} 72 ${200 + offset} ${ball.runsOffBat === 0 ? 60 : 122}`,
-    color: '#34d399',
-    glow: 'rgba(52,211,153,0.85)',
+    color: '#e4e4e7',
+    glow: 'rgba(244,244,245,0.85)',
     badge: ball.runsOffBat >= 2 ? `${ball.runsOffBat} RUNS` : null,
-    badgeStyle: 'from-emerald-400 to-teal-600 border-emerald-200 shadow-emerald-400/40 text-emerald-950',
+    badgeStyle: 'from-zinc-100 to-zinc-300 border-white/70 shadow-white/30 text-zinc-950',
     duration: '0.9s',
     kind: 'run',
   };
@@ -153,19 +153,19 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
       {/* Top control strip */}
       <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+          <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-white/15 text-zinc-100 border border-white/30">
             <Eye className="h-3.5 w-3.5" />
           </span>
           <div>
             <h2 className="text-xs font-bold uppercase tracking-wider text-white">
               3D Live Pitch Tracker
             </h2>
-            <p className="text-[10px] text-emerald-200/55">Move cursor to orbit · Reacts live to every ball</p>
+            <p className="text-[10px] text-zinc-400">Move cursor to orbit · Reacts live to every ball</p>
           </div>
         </div>
 
         <div className="flex items-center gap-1.5">
-          <div className="inline-flex rounded-xl border border-emerald-500/20 bg-black/45 p-0.5">
+          <div className="inline-flex rounded-xl border border-white/20 bg-black/45 p-0.5">
             {(Object.keys(CAMERA_PRESETS) as CameraMode[]).map((mode) => (
               <button
                 key={mode}
@@ -173,8 +173,8 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
                 onClick={() => setCamera(mode)}
                 className={`rounded-lg px-2 py-1 text-[10px] font-semibold transition ${
                   camera === mode
-                    ? 'bg-emerald-500 text-emerald-950 shadow-sm'
-                    : 'text-emerald-200/65 hover:text-white'
+                    ? 'bg-zinc-100 text-zinc-950 shadow-sm'
+                    : 'text-zinc-300 hover:text-white'
                 }`}
               >
                 {CAMERA_PRESETS[mode].label}
@@ -186,7 +186,7 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
             onClick={replayBall}
             title="Replay last delivery animation"
             aria-label="Replay last delivery animation"
-            className="inline-flex items-center gap-1 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1.5 text-[10px] font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+            className="inline-flex items-center gap-1 rounded-xl border border-white/25 bg-white/[0.07] px-2.5 py-1.5 text-[10px] font-semibold text-zinc-400 transition hover:bg-white/15"
           >
             <RotateCcw className="h-3 w-3" />
             Replay
@@ -198,7 +198,7 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
       <div
         onMouseMove={onPointerMove}
         onMouseLeave={resetTilt}
-        className="stadium-perspective relative h-52 w-full overflow-hidden rounded-2xl border border-emerald-500/20 bg-gradient-to-b from-[#071520] via-[#071b16] to-[#040c09] sm:h-60 cursor-grab active:cursor-grabbing"
+        className="stadium-perspective relative h-52 w-full overflow-hidden rounded-2xl border border-white/20 bg-gradient-to-b from-[#141417] via-[#0f0f12] to-[#08080a] sm:h-60 cursor-grab active:cursor-grabbing"
         style={{
           boxShadow: `inset 0 0 65px ${accentGlow}`,
           transition: 'box-shadow 0.45s ease',
@@ -218,7 +218,7 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
         {/* Subtle crowd tier light ring */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-emerald-950/60 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-black/60 to-transparent"
           style={{
             backgroundImage:
               'radial-gradient(circle, rgba(255,255,255,0.16) 1px, transparent 1px)',
@@ -239,7 +239,7 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
           {/* Oval field + boundary rope */}
           <div className="field-mow relative h-[220px] w-[380px] max-w-[96%] rounded-[50%] border-[3px] border-white/65 shadow-[0_30px_60px_rgba(0,0,0,0.85)]">
             {/* Outer glowing turf rim */}
-            <div className="absolute -inset-2 rounded-[50%] border border-emerald-400/20" />
+            <div className="absolute -inset-2 rounded-[50%] border border-white/20" />
             {/* 30-yard inner circle */}
             <div className="absolute inset-x-[21%] inset-y-[18%] rounded-[50%] border border-dashed border-white/35" />
 
@@ -350,12 +350,12 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
         {/* Floating HUD player tags */}
         <div className="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 z-10 flex items-end justify-between gap-2 text-[10px]">
           <div className="rounded-xl border border-white/15 bg-black/60 px-2.5 py-1 backdrop-blur-md">
-            <span className="text-emerald-300/80">BAT: </span>
+            <span className="text-zinc-200">BAT: </span>
             <strong className="text-white">{latestBall?.batter ?? active?.striker ?? '—'}</strong>
           </div>
           {latestBall && (
             <div className="hidden rounded-xl border border-white/15 bg-black/60 px-2.5 py-1 backdrop-blur-md sm:block tabular-nums">
-              <span className="text-emerald-300/80">{latestBall.overDisplay} · </span>
+              <span className="text-zinc-200">{latestBall.overDisplay} · </span>
               <strong className="text-white">{latestBall.displayLabel}</strong>
             </div>
           )}
@@ -368,12 +368,12 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
 
       {/* Live Over-by-Over Momentum Bar Chart */}
       {active && active.overTotals.length > 0 && (
-        <div className="mt-3 rounded-2xl border border-emerald-500/15 bg-black/35 px-3 py-2.5">
+        <div className="mt-3 rounded-2xl border border-white/15 bg-black/35 px-3 py-2.5">
           <div className="mb-2 flex items-center justify-between text-[10px]">
-            <span className="font-semibold uppercase tracking-wider text-emerald-200/60">
+            <span className="font-semibold uppercase tracking-wider text-zinc-400">
               Innings {active.innings} Momentum (runs/over)
             </span>
-            <span className="text-emerald-300/80 tabular-nums">
+            <span className="text-zinc-200 tabular-nums">
               {active.overs} / {scoreboard?.oversPerInnings} ov
             </span>
           </div>
@@ -383,7 +383,7 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
               const hasWicket = ot.wickets > 0;
               return (
                 <div key={ot.over} className="group flex flex-1 flex-col items-center gap-1">
-                  <span className="text-[10px] font-bold leading-none text-emerald-50 tabular-nums">
+                  <span className="text-[10px] font-bold leading-none text-zinc-100 tabular-nums">
                     {ot.runs}
                     {hasWicket && <span className="ml-0.5 text-red-400">•</span>}
                   </span>
@@ -394,12 +394,12 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
                           ? 'bg-gradient-to-t from-red-600/80 to-amber-400'
                           : ot.runs >= 11
                             ? 'bg-gradient-to-t from-sky-600 to-cyan-300'
-                            : 'bg-gradient-to-t from-emerald-700 to-emerald-400'
+                            : 'bg-gradient-to-t from-zinc-500 to-zinc-200'
                       }`}
                       style={{ height: `${pct}%` }}
                     />
                   </div>
-                  <span className="text-[9px] leading-none text-emerald-200/50 tabular-nums">Ov {ot.over}</span>
+                  <span className="text-[9px] leading-none text-zinc-400 tabular-nums">Ov {ot.over}</span>
                 </div>
               );
             })}

@@ -73,12 +73,12 @@ export function ChatPanel({
       aria-label="Live fan chat"
       className="card-3d flex h-[520px] flex-col overflow-hidden rounded-2xl lg:h-[460px]"
     >
-      <div className="flex items-center justify-between border-b border-emerald-500/15 px-4 py-2.5">
-        <h2 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-200">
-          <MessageSquare className="h-4 w-4 text-emerald-400" />
+      <div className="flex items-center justify-between border-b border-white/15 px-4 py-2.5">
+        <h2 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-400">
+          <MessageSquare className="h-4 w-4 text-white" />
           Fan Chat
         </h2>
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
+        <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.07] px-2 py-0.5 text-[10px] font-medium text-zinc-100">
           <ShieldCheck className="h-3 w-3" />
           AI Moderated · 5/10s
         </span>
@@ -88,17 +88,17 @@ export function ChatPanel({
       <div className="flex-1 space-y-2 overflow-y-auto px-3 py-3" aria-live="polite">
         {messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center text-center">
-            <MessageSquare className="mb-2 h-6 w-6 text-emerald-500/40" />
-            <p className="text-xs font-medium text-emerald-100/70">No messages yet</p>
-            <p className="mt-0.5 text-[11px] text-emerald-200/45">Start the stadium buzz!</p>
+            <MessageSquare className="mb-2 h-6 w-6 text-zinc-1000/40" />
+            <p className="text-xs font-medium text-zinc-300">No messages yet</p>
+            <p className="mt-0.5 text-[11px] text-zinc-500">Start the stadium buzz!</p>
           </div>
         ) : (
           messages.map((m) => {
             const mine = user?.id === m.userId;
             return (
               <div key={m.id} className={`flex flex-col ${mine ? 'items-end' : 'items-start'}`}>
-                <div className="mb-0.5 flex items-center gap-1.5 px-1 text-[10px] text-emerald-200/55">
-                  <span className={m.userRole === 'admin' ? 'font-bold text-amber-300' : 'font-semibold text-emerald-200/80'}>
+                <div className="mb-0.5 flex items-center gap-1.5 px-1 text-[10px] text-zinc-400">
+                  <span className={m.userRole === 'admin' ? 'font-bold text-amber-300' : 'font-semibold text-zinc-200'}>
                     {m.userName}
                   </span>
                   {m.userRole === 'admin' && (
@@ -111,8 +111,8 @@ export function ChatPanel({
                 <div
                   className={`max-w-[88%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${
                     mine
-                      ? 'rounded-tr-sm bg-emerald-500/25 text-white border border-emerald-400/30'
-                      : 'rounded-tl-sm bg-black/40 text-emerald-50 border border-emerald-500/15'
+                      ? 'rounded-tr-sm bg-white/20 text-white border border-white/30'
+                      : 'rounded-tl-sm bg-black/40 text-zinc-100 border border-white/15'
                   }`}
                 >
                   {m.text}
@@ -140,14 +140,14 @@ export function ChatPanel({
       )}
 
       {/* Quick reaction chips */}
-      <div className="flex gap-1.5 overflow-x-auto border-t border-emerald-500/10 px-3 pt-2">
+      <div className="flex gap-1.5 overflow-x-auto border-t border-white/10 px-3 pt-2">
         {QUICK_CHEERS.map((q) => (
           <button
             key={q}
             type="button"
             onClick={() => void send(q)}
             disabled={sending}
-            className="shrink-0 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-2.5 py-1 text-[10px] font-medium text-emerald-100/80 transition hover:border-emerald-400/40 hover:bg-emerald-500/15"
+            className="shrink-0 rounded-full border border-white/20 bg-white/[0.04] px-2.5 py-1 text-[10px] font-medium text-zinc-200 transition hover:border-white/40 hover:bg-white/10"
           >
             {q}
           </button>
@@ -166,13 +166,13 @@ export function ChatPanel({
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder={user ? 'Say something to the crowd…' : 'Sign in to chat live…'}
-          className="flex-1 rounded-xl border border-emerald-500/20 bg-black/45 px-3 py-2 text-xs text-white placeholder-emerald-200/35 focus:border-emerald-400 focus:outline-none focus:ring-1 focus:ring-emerald-400"
+          className="flex-1 rounded-xl border border-white/20 bg-black/45 px-3 py-2 text-xs text-white placeholder-zinc-500/35 focus:border-white/40 focus:outline-none focus:ring-1 focus:ring-white/60"
         />
         <button
           type="submit"
           disabled={sending || (Boolean(user) && !text.trim())}
           aria-label="Send chat message"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-emerald-950 transition hover:bg-emerald-400 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-950 transition hover:bg-white disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-zinc-300"
         >
           {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
         </button>

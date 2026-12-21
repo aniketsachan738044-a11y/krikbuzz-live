@@ -54,7 +54,7 @@ export function TiltCard3D({ children, className = '', maxTilt = 4.5 }: TiltCard
         className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
         style={{
           opacity: style.active ? 1 : 0,
-          background: `radial-gradient(360px circle at ${style.gx}% ${style.gy}%, rgba(167, 243, 208, 0.14), transparent 60%)`,
+          background: `radial-gradient(360px circle at ${style.gx}% ${style.gy}%, rgba(255, 255, 255, 0.12), transparent 60%)`,
         }}
       />
       {children}

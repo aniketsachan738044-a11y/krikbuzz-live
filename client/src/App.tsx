@@ -105,7 +105,7 @@ export default function App() {
           <div
             role="status"
             aria-live="polite"
-            className="pointer-events-auto rounded-xl border border-emerald-400/40 bg-[#0d2219]/95 px-4 py-2 text-center text-xs font-semibold text-emerald-200 shadow-xl"
+            className="pointer-events-auto rounded-xl border border-white/40 bg-[#18181c]/95 px-4 py-2 text-center text-xs font-semibold text-zinc-400 shadow-xl"
           >
             {live.replayToast}
           </div>
@@ -113,7 +113,7 @@ export default function App() {
         {pushToast && (
           <div
             role="status"
-            className="pointer-events-auto rounded-xl border border-sky-400/40 bg-[#0d1e27]/95 px-4 py-2 text-center text-xs font-medium text-sky-100 shadow-xl"
+            className="pointer-events-auto rounded-xl border border-sky-400/40 bg-[#18181c]/95 px-4 py-2 text-center text-xs font-medium text-sky-100 shadow-xl"
           >
             {pushToast}
           </div>
@@ -124,9 +124,9 @@ export default function App() {
       <main className="mx-auto max-w-7xl px-3 pt-4 sm:px-6">
         {live.loading ? (
           <div className="grid gap-4 lg:grid-cols-12" aria-busy="true" aria-label="Loading match data">
-            <div className="h-64 animate-pulse rounded-2xl bg-emerald-500/10 lg:col-span-5" />
-            <div className="h-64 animate-pulse rounded-2xl bg-emerald-500/10 lg:col-span-4" />
-            <div className="h-64 animate-pulse rounded-2xl bg-emerald-500/10 lg:col-span-3" />
+            <div className="h-64 animate-pulse rounded-2xl bg-white/[0.07] lg:col-span-5" />
+            <div className="h-64 animate-pulse rounded-2xl bg-white/[0.07] lg:col-span-4" />
+            <div className="h-64 animate-pulse rounded-2xl bg-white/[0.07] lg:col-span-3" />
           </div>
         ) : live.error ? (
           <div
@@ -139,7 +139,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => void live.refreshAll()}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-emerald-950 hover:bg-emerald-400"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-zinc-100 px-4 py-2 text-xs font-bold text-zinc-950 hover:bg-white"
             >
               <RefreshCw className="h-3.5 w-3.5" /> Retry
             </button>
@@ -232,7 +232,7 @@ export default function App() {
       {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Primary navigation"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-emerald-500/20 bg-[#07110d]/95 backdrop-blur-xl lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-white/20 bg-[#0a0a0c]/95 backdrop-blur-xl lg:hidden"
       >
         <div className="grid grid-cols-5 px-1 pb-[env(safe-area-inset-bottom)]">
           {navItems.map((item) => {
@@ -245,7 +245,7 @@ export default function App() {
                 onClick={() => setMobileTab(item.id)}
                 aria-current={active ? 'page' : undefined}
                 className={`flex flex-col items-center justify-center gap-0.5 py-2.5 text-[10px] font-semibold transition ${
-                  active ? 'text-emerald-400' : 'text-emerald-200/55 hover:text-emerald-100'
+                  active ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
                 <Icon className={`h-4 w-4 ${active ? 'scale-110' : ''}`} />

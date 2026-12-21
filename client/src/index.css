@@ -7,18 +7,18 @@
 
 @layer base {
   html, body {
-    background-color: #050d0a;
-    color: #ecfdf5;
+    background-color: #0a0a0c;
+    color: #f4f4f5;
     min-height: 100%;
     overflow-x: hidden;
   }
 
   body {
     background-image:
-      radial-gradient(ellipse 90% 55% at 50% -12%, rgba(16, 185, 129, 0.22), transparent 58%),
-      radial-gradient(ellipse 55% 40% at 92% 18%, rgba(56, 189, 248, 0.13), transparent 60%),
-      radial-gradient(ellipse 50% 45% at 8% 72%, rgba(16, 185, 129, 0.10), transparent 65%),
-      linear-gradient(180deg, #07130e 0%, #040a07 100%);
+      radial-gradient(ellipse 85% 50% at 50% -14%, rgba(255, 255, 255, 0.11), transparent 58%),
+      radial-gradient(ellipse 55% 42% at 92% 16%, rgba(212, 212, 216, 0.08), transparent 60%),
+      radial-gradient(ellipse 50% 45% at 8% 76%, rgba(161, 161, 170, 0.06), transparent 65%),
+      linear-gradient(180deg, #111114 0%, #09090b 55%, #050507 100%);
     background-attachment: fixed;
   }
 
@@ -27,58 +27,58 @@
   }
 }
 
-/* 3D Glass Card Surface */
+/* 3D Glass Card Surface (Sleek Obsidian / Graphite / White rim) */
 .card-3d {
-  background: linear-gradient(160deg, rgba(16, 36, 27, 0.88) 0%, rgba(9, 21, 16, 0.92) 100%);
-  border: 1px solid rgba(52, 211, 153, 0.18);
+  background: linear-gradient(160deg, rgba(28, 28, 32, 0.90) 0%, rgba(15, 15, 18, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
-    0 18px 40px -18px rgba(0, 0, 0, 0.78),
-    0 4px 16px -6px rgba(16, 185, 129, 0.12);
-  backdrop-filter: blur(18px);
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 18px 42px -18px rgba(0, 0, 0, 0.85),
+    0 4px 16px -8px rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
 }
 
 .card-3d-hover {
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
 }
 .card-3d-hover:hover {
-  border-color: rgba(52, 211, 153, 0.38);
+  border-color: rgba(255, 255, 255, 0.26);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 24px 48px -18px rgba(0, 0, 0, 0.85),
-    0 8px 24px -8px rgba(16, 185, 129, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 24px 48px -18px rgba(0, 0, 0, 0.92),
+    0 8px 24px -10px rgba(255, 255, 255, 0.1);
 }
 
 /* 3D Glossy Spherical Ball Badges */
 .orb-3d {
   box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.38),
-    inset 0 -3px 5px rgba(0, 0, 0, 0.38),
-    0 6px 14px -4px rgba(0, 0, 0, 0.55);
+    inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.42),
+    0 6px 14px -4px rgba(0, 0, 0, 0.65);
 }
 
-/* Tactile 3D Button */
+/* Tactile 3D Primary Button (Crisp Light White with Graphite Shadow) */
 .btn-3d {
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 4px 0 rgba(4, 78, 59, 0.9),
-    0 10px 22px -6px rgba(16, 185, 129, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 0 rgba(82, 82, 91, 0.9),
+    0 10px 24px -6px rgba(255, 255, 255, 0.22);
   transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
 }
 .btn-3d:hover:not(:disabled) {
-  filter: brightness(1.06);
+  filter: brightness(1.03);
   transform: translateY(-1px);
 }
 .btn-3d:active:not(:disabled) {
   transform: translateY(2px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 1px 0 rgba(4, 78, 59, 0.9),
-    0 4px 10px -4px rgba(16, 185, 129, 0.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 1px 0 rgba(82, 82, 91, 0.9),
+    0 4px 10px -4px rgba(255, 255, 255, 0.16);
 }
 
-/* 3D Stadium Scene Helpers */
+/* 3D Stadium Scene Helpers (Hawk-Eye Monochrome Graphite Radar) */
 .stadium-perspective {
   perspective: 950px;
   perspective-origin: 50% 35%;
@@ -92,19 +92,19 @@
   background:
     repeating-linear-gradient(
       90deg,
-      rgba(16, 185, 129, 0.16) 0px,
-      rgba(16, 185, 129, 0.16) 24px,
-      rgba(5, 150, 105, 0.08) 24px,
-      rgba(5, 150, 105, 0.08) 48px
+      rgba(255, 255, 255, 0.065) 0px,
+      rgba(255, 255, 255, 0.065) 24px,
+      rgba(255, 255, 255, 0.015) 24px,
+      rgba(255, 255, 255, 0.015) 48px
     ),
-    radial-gradient(ellipse 72% 72% at 50% 50%, #115e3d 0%, #0b4029 52%, #07281a 82%, #051810 100%);
+    radial-gradient(ellipse 74% 74% at 50% 50%, #3a3a42 0%, #26262c 52%, #18181c 82%, #111114 100%);
 }
 
 .pitch-surface {
-  background: linear-gradient(180deg, #b8986b 0%, #d2b485 45%, #c5a474 75%, #a8885c 100%);
+  background: linear-gradient(180deg, #d4d4d8 0%, #f4f4f5 48%, #e4e4e7 78%, #c4c4cc 100%);
   box-shadow:
-    inset 0 0 18px rgba(68, 46, 20, 0.35),
-    0 2px 10px rgba(0, 0, 0, 0.35);
+    inset 0 0 16px rgba(24, 24, 27, 0.28),
+    0 2px 14px rgba(0, 0, 0, 0.5);
 }
 
 @keyframes ballPop {
@@ -120,20 +120,13 @@
 
 @keyframes scoreFlip {
   0% { transform: scale(1); filter: brightness(1); }
-  35% { transform: scale(1.07); filter: brightness(1.35); }
+  35% { transform: scale(1.07); filter: brightness(1.3); }
   100% { transform: scale(1); filter: brightness(1); }
 }
 
 @keyframes pulseLive {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.45; transform: scale(0.8); }
-}
-
-@keyframes flightDot {
-  0% { offset-distance: 0%; transform: scale(0.85); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { offset-distance: 100%; transform: scale(1.1); opacity: 0.9; }
 }
 
 @keyframes bailFlyLeft {
@@ -157,11 +150,6 @@
   32% { transform: translate(-50%, 0) scale(1); opacity: 1; }
   82% { transform: translate(-50%, -2px) scale(1); opacity: 1; }
   100% { transform: translate(-50%, -18px) scale(0.92); opacity: 0; }
-}
-
-@keyframes shimmerSweep {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(220%); }
 }
 
 .animate-ball-pop {
@@ -192,7 +180,7 @@
   animation: bailFlyRight 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Subtle broadcast scrollbars */
+/* Subtle monochrome scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -201,11 +189,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(16, 185, 129, 0.28);
+  background: rgba(255, 255, 255, 0.22);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(52, 211, 153, 0.5);
+  background: rgba(255, 255, 255, 0.4);
 }
 
 @media (prefers-reduced-motion: reduce) {

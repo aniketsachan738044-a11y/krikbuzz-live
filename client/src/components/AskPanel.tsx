@@ -133,7 +133,7 @@ export function AskPanel({ matchId }: AskPanelProps) {
             <button
               type="button"
               onClick={() => setTurns([])}
-              className="text-[10px] font-medium text-emerald-200/50 transition hover:text-white"
+              className="text-[10px] font-medium text-zinc-400 transition hover:text-white"
             >
               Clear
             </button>
@@ -143,7 +143,7 @@ export function AskPanel({ matchId }: AskPanelProps) {
       </div>
 
       {/* Prompt composer */}
-      <form onSubmit={handleSubmit} className="border-b border-emerald-500/10 p-3">
+      <form onSubmit={handleSubmit} className="border-b border-white/10 p-3">
         <div className="flex items-center gap-2">
           <label htmlFor="ask-input" className="sr-only">
             Ask a question about this match
@@ -154,7 +154,7 @@ export function AskPanel({ matchId }: AskPanelProps) {
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="Who is the top scorer?"
-            className="flex-1 rounded-xl border border-sky-500/20 bg-black/45 px-3 py-2 text-xs text-white placeholder-emerald-200/35 focus:border-sky-400 focus:outline-none focus:ring-1 focus:ring-sky-400"
+            className="flex-1 rounded-xl border border-sky-500/20 bg-black/45 px-3 py-2 text-xs text-white placeholder-zinc-500/35 focus:border-sky-400 focus:outline-none focus:ring-1 focus:ring-sky-400"
           />
           <button
             type="button"
@@ -204,17 +204,17 @@ export function AskPanel({ matchId }: AskPanelProps) {
       {/* Answer History */}
       <div className="max-h-72 space-y-2.5 overflow-y-auto p-3" aria-live="polite">
         {turns.length === 0 ? (
-          <p className="py-5 text-center text-xs text-emerald-200/50">
+          <p className="py-5 text-center text-xs text-zinc-400">
             Every answer is strictly verified against stored ball-by-ball stats — unanswerable questions are politely refused.
           </p>
         ) : (
           turns.map((turn) => (
             <article
               key={turn.id}
-              className="rounded-xl border border-emerald-500/15 bg-black/35 p-3 text-xs"
+              className="rounded-xl border border-white/15 bg-black/35 p-3 text-xs"
             >
               <p className="font-semibold text-sky-200">Q: {turn.question}</p>
-              <p className="mt-1.5 leading-relaxed text-emerald-50">{turn.answer}</p>
+              <p className="mt-1.5 leading-relaxed text-zinc-100">{turn.answer}</p>
               <div className="mt-2 flex items-center gap-2 text-[10px]">
                 {turn.refused ? (
                   <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/30 bg-amber-500/15 px-2 py-0.5 font-semibold text-amber-200">
@@ -222,7 +222,7 @@ export function AskPanel({ matchId }: AskPanelProps) {
                     Refused (not in match data)
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-200">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/10 px-2 py-0.5 font-semibold text-zinc-400">
                     <ShieldCheck className="h-3 w-3" />
                     Verified · {turn.source === 'ai' ? 'AI + Guardrail' : 'Match DB'}
                   </span>

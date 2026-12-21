@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <rect width="128" height="128" rx="28" fill="#07110d"/>
-  <rect x="6" y="6" width="116" height="116" rx="24" stroke="#10b981" stroke-opacity="0.35" stroke-width="2"/>
+  <rect width="128" height="128" rx="28" fill="#0a0a0c"/>
+  <rect x="6" y="6" width="116" height="116" rx="24" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
   <circle cx="64" cy="64" r="36" fill="url(#ball)"/>
-  <path d="M40 42C56 50 72 78 88 86" stroke="#fff7ed" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round"/>
-  <path d="M46 37C62 45 78 73 94 81" stroke="#fff7ed" stroke-opacity="0.7" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/>
-  <circle cx="96" cy="30" r="10" fill="#22c55e"/>
+  <path d="M40 42C56 50 72 78 88 86" stroke="#fafafa" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <path d="M46 37C62 45 78 73 94 81" stroke="#fafafa" stroke-opacity="0.65" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/>
+  <circle cx="96" cy="30" r="10" fill="#ef4444"/>
   <defs>
     <radialGradient id="ball" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(50 48) rotate(48) scale(56)">
-      <stop stop-color="#f97316"/>
-      <stop offset="0.45" stop-color="#dc2626"/>
-      <stop offset="1" stop-color="#7f1d1d"/>
+      <stop stop-color="#f4f4f5"/>
+      <stop offset="0.45" stop-color="#52525b"/>
+      <stop offset="1" stop-color="#18181b"/>
     </radialGradient>
   </defs>
 </svg>

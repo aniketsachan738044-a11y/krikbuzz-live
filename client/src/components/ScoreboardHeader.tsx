@@ -24,8 +24,8 @@ function ballBadgeClass(label: string, isWicket: boolean): string {
   if (label === '6') return 'bg-sky-500 text-slate-950 border-sky-300 shadow-sky-500/30';
   if (label === '4') return 'bg-amber-400 text-slate-950 border-amber-200 shadow-amber-400/30';
   if (label.startsWith('WD') || label.startsWith('NB')) return 'bg-violet-500/25 text-violet-200 border-violet-400/40';
-  if (label === '0') return 'bg-white/5 text-emerald-100/60 border-white/10';
-  return 'bg-emerald-500/20 text-emerald-200 border-emerald-400/35';
+  if (label === '0') return 'bg-white/5 text-zinc-200/60 border-white/10';
+  return 'bg-white/15 text-zinc-400 border-white/35';
 }
 
 export function ScoreboardHeader({
@@ -47,7 +47,7 @@ export function ScoreboardHeader({
   const inn1 = scoreboard?.innings.find((i) => i.innings === 1);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-emerald-500/15 bg-[#07110d]/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-white/15 bg-[#0a0a0c]/90 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-3 py-2.5 sm:px-6 sm:py-3">
         {/* Top bar */}
         <div className="flex items-center justify-between gap-2">
@@ -56,11 +56,11 @@ export function ScoreboardHeader({
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h1 className="truncate font-[family-name:var(--font-display)] text-base font-bold tracking-tight text-white sm:text-lg">
-                  Krikbuzz <span className="text-emerald-400">Live</span>
+                  Krikbuzz <span className="text-zinc-400">Live</span>
                 </h1>
                 {connection === 'live' && (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-live-dot" />
+                  <span className="inline-flex items-center gap-1 rounded-full border border-red-500/40 bg-red-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-red-200">
+                    <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-live-dot" />
                     Live
                   </span>
                 )}
@@ -77,7 +77,7 @@ export function ScoreboardHeader({
                   </span>
                 )}
               </div>
-              <p className="hidden truncate text-[11px] text-emerald-200/55 sm:block">
+              <p className="hidden truncate text-[11px] text-zinc-400 sm:block">
                 {activeMatch?.venue ?? 'Loading venue...'} · seq #{lastSeq}
                 {scoreboard ? ` · Match #${scoreboard.round}` : ''}
               </p>
@@ -96,10 +96,10 @@ export function ScoreboardHeader({
                 id="match-selector"
                 value={matchId}
                 onChange={(e) => onSelectMatch(e.target.value)}
-                className="max-w-[125px] rounded-xl border border-emerald-500/20 bg-black/40 px-2.5 py-1.5 text-xs font-medium text-emerald-50 focus:border-emerald-400 focus:outline-none sm:max-w-[200px]"
+                className="max-w-[125px] rounded-xl border border-white/20 bg-black/40 px-2.5 py-1.5 text-xs font-medium text-zinc-100 focus:border-white/40 focus:outline-none sm:max-w-[200px]"
               >
                 {matches.map((m) => (
-                  <option key={m.id} value={m.id} className="bg-[#0c1a14]">
+                  <option key={m.id} value={m.id} className="bg-[#141418]">
                     {m.teamAShort} vs {m.teamBShort} ({m.status})
                   </option>
                 ))}
@@ -111,10 +111,10 @@ export function ScoreboardHeader({
               onClick={onTogglePush}
               title={pushEnabled ? 'Disable wicket push alerts' : 'Enable wicket push alerts'}
               aria-label={pushEnabled ? 'Disable wicket push alerts' : 'Enable wicket push alerts'}
-              className={`rounded-xl border p-2 transition focus:outline-none focus:ring-2 focus:ring-emerald-400 ${
+              className={`rounded-xl border p-2 transition focus:outline-none focus:ring-2 focus:ring-white/60 ${
                 pushEnabled
-                  ? 'border-emerald-400/40 bg-emerald-500/20 text-emerald-300'
-                  : 'border-emerald-500/20 bg-black/35 text-emerald-200/70 hover:text-white'
+                  ? 'border-white/40 bg-white/15 text-zinc-100'
+                  : 'border-white/20 bg-black/35 text-zinc-300 hover:text-white'
               }`}
             >
               {pushEnabled ? <Bell className="h-4 w-4" /> : <BellOff className="h-4 w-4" />}
@@ -122,11 +122,11 @@ export function ScoreboardHeader({
 
             {user ? (
               <div className="flex items-center gap-1.5">
-                <span className="hidden items-center gap-1.5 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-emerald-100 md:inline-flex">
+                <span className="hidden items-center gap-1.5 rounded-xl border border-white/20 bg-white/[0.07] px-2.5 py-1.5 text-xs font-medium text-zinc-200 md:inline-flex">
                   {user.role === 'admin' ? (
                     <Shield className="h-3.5 w-3.5 text-amber-400" />
                   ) : (
-                    <UserIcon className="h-3.5 w-3.5 text-emerald-400" />
+                    <UserIcon className="h-3.5 w-3.5 text-white" />
                   )}
                   {user.name}
                 </span>
@@ -135,7 +135,7 @@ export function ScoreboardHeader({
                   onClick={onLogout}
                   aria-label="Sign out"
                   title="Sign out"
-                  className="rounded-xl border border-emerald-500/20 bg-black/35 p-2 text-emerald-200/70 transition hover:border-red-400/40 hover:text-red-200 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                  className="rounded-xl border border-white/20 bg-black/35 p-2 text-zinc-300 transition hover:border-red-400/40 hover:text-red-200 focus:outline-none focus:ring-2 focus:ring-white/60"
                 >
                   <LogOut className="h-4 w-4" />
                 </button>
@@ -144,7 +144,7 @@ export function ScoreboardHeader({
               <button
                 type="button"
                 onClick={onOpenAuth}
-                className="rounded-xl bg-emerald-500 px-3 py-1.5 text-xs font-bold text-emerald-950 transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+                className="rounded-xl bg-zinc-100 px-3 py-1.5 text-xs font-bold text-zinc-950 transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-300"
               >
                 Sign in
               </button>
@@ -166,28 +166,28 @@ export function ScoreboardHeader({
         {scoreboard && active && (
           <TiltCard3D
             maxTilt={3}
-            className="card-3d mt-2.5 rounded-2xl bg-gradient-to-r from-[#0e261c]/95 via-[#102e22]/95 to-[#0b212b]/95 p-3 sm:p-4"
+            className="card-3d mt-2.5 rounded-2xl bg-gradient-to-r from-[#1c1c21]/95 via-[#141418]/95 to-[#121216]/95 p-3 sm:p-4"
           >
             <div aria-live="polite" aria-atomic="false">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 {/* Primary score */}
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="orb-3d rounded-md bg-gradient-to-br from-emerald-400 to-teal-500 px-2 py-0.5 text-[11px] font-extrabold tracking-wide text-emerald-950">
+                    <span className="orb-3d rounded-md bg-gradient-to-br from-white to-zinc-200 px-2 py-0.5 text-[11px] font-extrabold tracking-wide text-zinc-950">
                       {active.battingShort}
                     </span>
                     <span
                       key={`${active.runs}-${active.wickets}`}
-                      className="animate-score-flip font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(52,211,153,0.35)] tabular-nums sm:text-4xl"
+                      className="animate-score-flip font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.22)] tabular-nums sm:text-4xl"
                     >
                       {active.runs}/{active.wickets}
                     </span>
-                    <span className="text-sm font-semibold text-emerald-200/80 tabular-nums sm:text-base">
+                    <span className="text-sm font-semibold text-zinc-200 tabular-nums sm:text-base">
                       ({active.overs} / {scoreboard.oversPerInnings} ov)
                     </span>
                   </div>
 
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-emerald-100/75 tabular-nums">
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-zinc-200 tabular-nums">
                   <span>
                     CRR <strong className="text-white">{active.runRate.toFixed(2)}</strong>
                   </span>
@@ -212,15 +212,15 @@ export function ScoreboardHeader({
               {/* Active matchup compact chip */}
               <div className="flex flex-col items-end gap-1 text-right text-xs">
                 {active.striker && (
-                  <div className="flex items-center gap-2 text-emerald-50">
-                    <Radio className="h-3 w-3 text-emerald-400" />
+                  <div className="flex items-center gap-2 text-zinc-100">
+                    <Radio className="h-3 w-3 text-white" />
                     <span className="font-semibold">{active.striker}*</span>
-                    <span className="text-emerald-200/55">vs</span>
-                    <span className="text-emerald-100/85">{active.currentBowler}</span>
+                    <span className="text-zinc-400">vs</span>
+                    <span className="text-zinc-200">{active.currentBowler}</span>
                   </div>
                 )}
-                <div className="flex items-center gap-1.5 text-[11px] text-emerald-200/60 tabular-nums">
-                  <Wifi className="h-3 w-3 text-emerald-400/80" />
+                <div className="flex items-center gap-1.5 text-[11px] text-zinc-400 tabular-nums">
+                  <Wifi className="h-3 w-3 text-white/80" />
                   <span>4s: {active.fours} · 6s: {active.sixes} · Ext: {active.extras}</span>
                 </div>
                 {/* Legal-ball progress dots for the current over */}
@@ -228,7 +228,7 @@ export function ScoreboardHeader({
                   className="flex items-center gap-1 pt-0.5"
                   title={`${active.legalBalls % 6} of 6 legal balls bowled in current over`}
                 >
-                  <span className="mr-1 text-[10px] font-medium uppercase tracking-wider text-emerald-200/45">
+                  <span className="mr-1 text-[10px] font-medium uppercase tracking-wider text-zinc-500">
                     Over {scoreboard.currentOverNumber}
                   </span>
                   {Array.from({ length: 6 }, (_, i) => {
@@ -238,8 +238,8 @@ export function ScoreboardHeader({
                         key={i}
                         className={`h-2 w-2 rounded-full border transition-all duration-300 ${
                           filled
-                            ? 'border-emerald-300 bg-emerald-400 shadow-sm shadow-emerald-400/60'
-                            : 'border-emerald-500/30 bg-black/40'
+                            ? 'border-zinc-200 bg-white shadow-sm shadow-white/50'
+                            : 'border-white/30 bg-black/40'
                         }`}
                       />
                     );
@@ -251,7 +251,7 @@ export function ScoreboardHeader({
             {/* Recent balls ticker strip */}
             {active.recentBalls.length > 0 && (
               <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-0.5">
-                <span className="mr-1 shrink-0 text-[10px] font-semibold uppercase tracking-wider text-emerald-200/50">
+                <span className="mr-1 shrink-0 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
                   Recent
                 </span>
                 {active.recentBalls.map((rb) => (
