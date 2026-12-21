@@ -78,7 +78,7 @@ export function AdminPanel({ matchId, user, onRequireAuth, onTestReplay }: Admin
         <button
           type="button"
           onClick={onTestReplay}
-          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/[0.07] px-3 py-2 text-[11px] font-semibold text-zinc-400 transition hover:border-white/40 hover:bg-white/15 focus:outline-none focus:ring-2 focus:ring-white/60"
+          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/[0.08] px-3 py-2 text-[11px] font-semibold text-zinc-100 transition hover:border-white/40 hover:bg-white/15 focus:outline-none focus:ring-2 focus:ring-white/60"
         >
           <WifiOff className="h-3.5 w-3.5" />
           Test Reconnect Replay (5s drop)

@@ -143,7 +143,7 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
         ? 'rgba(56, 189, 248, 0.35)'
         : traj.kind === 'four' && showBurst
           ? 'rgba(250, 204, 21, 0.32)'
-          : 'rgba(16, 185, 129, 0.18)';
+          : 'rgba(255, 255, 255, 0.14)';
 
   return (
     <section
@@ -186,7 +186,7 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
             onClick={replayBall}
             title="Replay last delivery animation"
             aria-label="Replay last delivery animation"
-            className="inline-flex items-center gap-1 rounded-xl border border-white/25 bg-white/[0.07] px-2.5 py-1.5 text-[10px] font-semibold text-zinc-400 transition hover:bg-white/15"
+            className="inline-flex items-center gap-1 rounded-xl border border-white/25 bg-white/[0.08] px-2.5 py-1.5 text-[10px] font-semibold text-zinc-100 transition hover:bg-white/15"
           >
             <RotateCcw className="h-3 w-3" />
             Replay
