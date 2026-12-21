@@ -26,7 +26,7 @@ import {
   verifyPassword,
 } from './auth/index.js';
 import { isOverLocked, isValidBucket } from './cricket/predictions.js';
-import { chatRateLimiter } from './chat/rateLimit.js';
+import { authRateLimiter, chatRateLimiter } from './chat/rateLimit.js';
 import { moderateChatMessage } from './ai/moderation.js';
 import { askTheMatch } from './ai/ask.js';
 import { simulator } from './simulator/engine.js';
@@ -117,6 +117,13 @@ export function createApp() {
   // Auth: Signup (Required contract — always creates 'fan' role; admin cannot be self-assigned!)
   app.post('/api/auth/signup', async (req, res, next) => {
     try {
+      const ip = req.ip || 'unknown';
+      const rl = await authRateLimiter.checkAsync(`signup:${ip}`);
+      if (!rl.allowed) {
+        res.status(429).json({ error: 'Too many signup attempts. Please wait a minute.' });
+        return;
+      }
+
       const parsed = signupSchema.safeParse(req.body);
       if (!parsed.success) {
         res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Invalid signup payload.' });
@@ -151,6 +158,13 @@ export function createApp() {
   // Auth: Login (Required contract)
   app.post('/api/auth/login', async (req, res, next) => {
     try {
+      const ip = req.ip || 'unknown';
+      const rl = await authRateLimiter.checkAsync(`login:${ip}`);
+      if (!rl.allowed) {
+        res.status(429).json({ error: 'Too many login attempts. Please wait a minute.' });
+        return;
+      }
+
       const parsed = loginSchema.safeParse(req.body);
       if (!parsed.success) {
         res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Invalid login payload.' });
@@ -417,8 +431,8 @@ export function createApp() {
         return;
       }
 
-      // Rate limit: 5 messages per 10 seconds per user (applied to posted messages)
-      const limitCheck = chatRateLimiter.check(req.user!.sub);
+      // Rate limit: 5 messages per 10 seconds per user (Redis-backed when REDIS_URL is set)
+      const limitCheck = await chatRateLimiter.checkAsync(req.user!.sub);
       if (!limitCheck.allowed) {
         const retrySec = Math.ceil(limitCheck.retryAfterMs / 1000);
         res.setHeader('Retry-After', String(retrySec));

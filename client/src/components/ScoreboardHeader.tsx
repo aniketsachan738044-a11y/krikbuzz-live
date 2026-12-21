@@ -219,6 +219,28 @@ export function ScoreboardHeader({
                   <Wifi className="h-3 w-3 text-emerald-400/80" />
                   <span>4s: {active.fours} · 6s: {active.sixes} · Ext: {active.extras}</span>
                 </div>
+                {/* Legal-ball progress dots for the current over */}
+                <div
+                  className="flex items-center gap-1 pt-0.5"
+                  title={`${active.legalBalls % 6} of 6 legal balls bowled in current over`}
+                >
+                  <span className="mr-1 text-[10px] font-medium uppercase tracking-wider text-emerald-200/45">
+                    Over {scoreboard.currentOverNumber}
+                  </span>
+                  {Array.from({ length: 6 }, (_, i) => {
+                    const filled = i < (active.legalBalls % 6) || (active.legalBalls > 0 && active.legalBalls % 6 === 0 && active.completed);
+                    return (
+                      <span
+                        key={i}
+                        className={`h-2 w-2 rounded-full border transition-all duration-300 ${
+                          filled
+                            ? 'border-emerald-300 bg-emerald-400 shadow-sm shadow-emerald-400/60'
+                            : 'border-emerald-500/30 bg-black/40'
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
               </div>
             </div>
 

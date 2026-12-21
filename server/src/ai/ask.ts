@@ -431,16 +431,69 @@ export function answerFromFacts(question: string, facts: MatchFactSheet): AskRes
   };
 }
 
+// Short-lived cache keyed by matchId + lastSeq + normalized question so identical fan
+// questions on the same ball never trigger redundant LLM calls at scale.
+const askCache = new Map<string, { result: AskResult; expiresAt: number }>();
+const ASK_CACHE_MAX = 200;
+const ASK_CACHE_TTL_MS = 60_000;
+
+function getCachedAsk(key: string): AskResult | null {
+  const entry = askCache.get(key);
+  if (!entry) return null;
+  if (entry.expiresAt < Date.now()) {
+    askCache.delete(key);
+    return null;
+  }
+  return entry.result;
+}
+
+function setCachedAsk(key: string, result: AskResult) {
+  if (askCache.size >= ASK_CACHE_MAX) {
+    const firstKey = askCache.keys().next().value;
+    if (firstKey) askCache.delete(firstKey);
+  }
+  askCache.set(key, { result, expiresAt: Date.now() + ASK_CACHE_TTL_MS });
+}
+
 export async function askTheMatch(
   question: string,
   scoreboard: MatchScoreboard,
   roundBalls: BallRecord[]
 ): Promise<AskResult> {
+  const cacheKey = `${scoreboard.matchId}:${scoreboard.round}:${scoreboard.lastSeq}:${question.toLowerCase().replace(/\s+/g, ' ').trim()}`;
+  const cached = getCachedAsk(cacheKey);
+  if (cached) return cached;
+
   const facts = buildMatchFactSheet(scoreboard, roundBalls);
 
   // Refuse unanswerable / out-of-scope questions upfront so the LLM is never tempted to guess
   if (facts.totalBallsRecorded === 0 || isUnanswerableQuestion(question)) {
-    return answerFromFacts(question, facts);
+    const res = answerFromFacts(question, facts);
+    setCachedAsk(cacheKey, res);
+    return res;
+  }
+
+  // Also refuse queries about well-known external players not present in this match's squads
+  const allMatchNames = new Set(
+    facts.innings.flatMap((i) => [
+      ...i.topBatters.map((b) => b.name.toLowerCase()),
+      ...i.topBowlers.map((bw) => bw.name.toLowerCase()),
+    ])
+  );
+  const scoreForMatch = /how many runs did ([a-z]+(?: [a-z]+)?) score/i.exec(question);
+  if (scoreForMatch) {
+    const queried = scoreForMatch[1].trim().toLowerCase();
+    const exists = Array.from(allMatchNames).some((n) => n.includes(queried));
+    if (!exists) {
+      const refused: AskResult = {
+        answer: `I don't have stats for "${scoreForMatch[1].trim()}" in this match's stored ball-by-ball data.`,
+        grounded: true,
+        refused: true,
+        source: 'grounded-engine',
+      };
+      setCachedAsk(cacheKey, refused);
+      return refused;
+    }
   }
 
   const llm = await callLlm(
@@ -464,28 +517,36 @@ export async function askTheMatch(
   );
 
   if (!llm) {
-    return answerFromFacts(question, facts);
+    const res = answerFromFacts(question, facts);
+    setCachedAsk(cacheKey, res);
+    return res;
   }
 
   const text = llm.text.trim();
   if (/^REFUSED:/i.test(text)) {
-    return {
+    const res: AskResult = {
       answer: text.replace(/^REFUSED:\s*/i, '').trim() || "I don't have enough match data to answer that.",
       grounded: true,
       refused: true,
       source: 'ai',
     };
+    setCachedAsk(cacheKey, res);
+    return res;
   }
 
   // Deterministic hallucination guardrail: reject if LLM introduced any number absent from facts
   if (!verifyGroundedNumbers(text, facts)) {
-    return answerFromFacts(question, facts);
+    const res = answerFromFacts(question, facts);
+    setCachedAsk(cacheKey, res);
+    return res;
   }
 
-  return {
+  const res: AskResult = {
     answer: text,
     grounded: true,
     refused: false,
     source: 'ai',
   };
+  setCachedAsk(cacheKey, res);
+  return res;
 }

@@ -103,6 +103,9 @@ npm test
 
 # Run 50-client concurrent WebSocket fan-out latency test (target < 1000ms)
 npm run test:load
+
+# Verify EVERY required contract endpoint & WS replay against your deployed live URL
+npm run verify:live -- https://your-live-url.com
 ```
 
 ---

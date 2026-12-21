@@ -177,6 +177,7 @@ export default function App() {
                   matchId={matchId}
                   user={user}
                   onRequireAuth={() => setAuthOpen(true)}
+                  onTestReplay={() => live.simulateReconnect(5500)}
                 />
               </div>
             </div>
@@ -214,6 +215,7 @@ export default function App() {
                   matchId={matchId}
                   user={user}
                   onRequireAuth={() => setAuthOpen(true)}
+                  onTestReplay={() => live.simulateReconnect(5500)}
                 />
               )}
             </div>

@@ -56,7 +56,7 @@ export async function generateInningsSummary(inn: InningsScoreboard): Promise<Ge
       {
         role: 'system',
         content:
-          'Summarize this completed cricket innings using ONLY the numbers and names in the JSON. Return ONLY valid JSON: {"headline":"...","highlights":["...","...","..."]} with EXACTLY 3 crisp one-sentence highlights.',
+          'Summarize this completed cricket innings using ONLY the numbers and names in the JSON. Return ONLY valid JSON: {"headline":"...","highlights":["...","...","..."]} with EXACTLY 3 crisp one-sentence highlights. Never invent any number not in the JSON.',
       },
       {
         role: 'user',
@@ -78,6 +78,10 @@ export async function generateInningsSummary(inn: InningsScoreboard): Promise<Ge
       parsed.highlights.length === 3 &&
       parsed.highlights.every((h) => typeof h === 'string' && h.trim().length > 0)
     ) {
+      const candidateText = `${parsed.headline} ${parsed.highlights.join(' ')}`;
+      if (!containsOnlyFactNumbers(candidateText, facts)) {
+        return fallback;
+      }
       return {
         headline: parsed.headline.trim(),
         highlights: [parsed.highlights[0].trim(), parsed.highlights[1].trim(), parsed.highlights[2].trim()],
@@ -88,4 +92,35 @@ export async function generateInningsSummary(inn: InningsScoreboard): Promise<Ge
   } catch {
     return fallback;
   }
+}
+
+function collectNumbers(val: unknown, out = new Set<string>()): Set<string> {
+  if (typeof val === 'number' && Number.isFinite(val)) {
+    out.add(String(val));
+    out.add(String(Math.round(val)));
+    if (!Number.isInteger(val)) {
+      out.add(val.toFixed(1));
+      out.add(val.toFixed(2));
+    }
+    return out;
+  }
+  if (typeof val === 'string') {
+    val.match(/\d+(?:\.\d+)?/g)?.forEach((n) => out.add(n));
+    return out;
+  }
+  if (Array.isArray(val)) {
+    val.forEach((v) => collectNumbers(v, out));
+    return out;
+  }
+  if (val && typeof val === 'object') {
+    Object.values(val).forEach((v) => collectNumbers(v, out));
+  }
+  return out;
+}
+
+function containsOnlyFactNumbers(text: string, facts: unknown): boolean {
+  const allowed = collectNumbers(facts);
+  ['0', '1', '2', '3', '4', '6'].forEach((n) => allowed.add(n));
+  const mentioned = text.match(/\d+(?:\.\d+)?/g) ?? [];
+  return mentioned.every((n) => allowed.has(n) || allowed.has(String(Number(n))));
 }

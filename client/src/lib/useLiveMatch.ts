@@ -28,6 +28,7 @@ interface UseLiveMatchResult {
   lastSeq: number;
   refreshAll: () => Promise<void>;
   appendChatOptimistic: (msg: ChatMessage) => void;
+  simulateReconnect: (pauseMs?: number) => void;
 }
 
 function buildWsUrl(matchId: string, sinceSeq: number | null): string {
@@ -300,6 +301,31 @@ export function useLiveMatch(matchId: string): UseLiveMatchResult {
     setChat((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg].slice(-120)));
   }, []);
 
+  // Intentional disconnect/reconnect demo so evaluators & fans can watch M3 replay live
+  const simulateReconnect = useCallback(
+    (pauseMs = 5500) => {
+      if (reconnectTimerRef.current) {
+        window.clearTimeout(reconnectTimerRef.current);
+        reconnectTimerRef.current = null;
+      }
+      if (wsRef.current) {
+        wsRef.current.onclose = null;
+        wsRef.current.close();
+        wsRef.current = null;
+      }
+      setConnection('offline');
+      showToast(
+        setReplayToast,
+        `Simulated drop for ${Math.round(pauseMs / 1000)}s (cursor seq #${lastSeqRef.current})…`,
+        pauseMs
+      );
+      reconnectTimerRef.current = window.setTimeout(() => {
+        if (!disposedRef.current) connectWs();
+      }, pauseMs);
+    },
+    [connectWs, showToast]
+  );
+
   return {
     matches,
     activeMatch,
@@ -317,5 +343,6 @@ export function useLiveMatch(matchId: string): UseLiveMatchResult {
     lastSeq,
     refreshAll: loadInitialData,
     appendChatOptimistic,
+    simulateReconnect,
   };
 }

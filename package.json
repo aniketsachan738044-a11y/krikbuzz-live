@@ -15,6 +15,7 @@
     "start": "npm --workspace=server run start",
     "test": "npm --workspace=server run test",
     "test:load": "npm --workspace=server run test:load",
+    "verify:live": "node scripts/verify-live.mjs",
     "typecheck": "npm --workspace=server run typecheck && npm --workspace=client run typecheck"
   },
   "engines": {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Activity, Pause, Play, RotateCcw, Shield, Zap, Loader2 } from 'lucide-react';
+import { Activity, Pause, Play, RotateCcw, Shield, Zap, Loader2, WifiOff } from 'lucide-react';
 import { api, ApiError } from '../lib/api';
 import type { HubStatus, User } from '../types';
 
@@ -7,9 +7,10 @@ interface AdminPanelProps {
   matchId: string;
   user: User | null;
   onRequireAuth: () => void;
+  onTestReplay: () => void;
 }
 
-export function AdminPanel({ matchId, user, onRequireAuth }: AdminPanelProps) {
+export function AdminPanel({ matchId, user, onRequireAuth, onTestReplay }: AdminPanelProps) {
   const [hubStatus, setHubStatus] = useState<HubStatus | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
@@ -74,6 +75,14 @@ export function AdminPanel({ matchId, user, onRequireAuth }: AdminPanelProps) {
             </div>
           </div>
         </div>
+        <button
+          type="button"
+          onClick={onTestReplay}
+          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-400/25 bg-emerald-500/10 px-3 py-2 text-[11px] font-semibold text-emerald-200 transition hover:border-emerald-400/50 hover:bg-emerald-500/20 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+        >
+          <WifiOff className="h-3.5 w-3.5" />
+          Test Reconnect Replay (5s drop)
+        </button>
       </div>
 
       {/* Admin Controls */}

@@ -128,7 +128,18 @@ export function AskPanel({ matchId }: AskPanelProps) {
           <Sparkles className="h-4 w-4 text-sky-400" />
           Ask the Match
         </h2>
-        <span className="text-[10px] font-medium text-sky-300/80">Grounded · Voice Ready</span>
+        <div className="flex items-center gap-2">
+          {turns.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setTurns([])}
+              className="text-[10px] font-medium text-emerald-200/50 transition hover:text-white"
+            >
+              Clear
+            </button>
+          )}
+          <span className="text-[10px] font-medium text-sky-300/80">Grounded · Voice</span>
+        </div>
       </div>
 
       {/* Prompt composer */}

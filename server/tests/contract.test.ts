@@ -225,5 +225,11 @@ describe('Required API & WebSocket contract', () => {
       .send({ question: 'What is the ticket price for the stadium next month?' })
       .expect(200);
     expect(refuseRes.body.refused).toBe(true);
+
+    const externalPlayerRes = await request(baseUrl)
+      .post('/api/matches/demo/ask')
+      .send({ question: 'How many runs did Virat Kohli score?' })
+      .expect(200);
+    expect(externalPlayerRes.body.refused).toBe(true);
   });
 });

@@ -100,21 +100,27 @@ export function PredictionsPanel({
       {/* Predictor Card */}
       <div className="rounded-2xl border border-emerald-500/20 bg-[#0c1a14]/95 p-4 shadow-lg">
         <div className="flex items-start justify-between gap-2">
-          <div>
+          <div className="min-w-0">
             <h2 className="flex items-center gap-1.5 text-sm font-bold text-white">
-              <Target className="h-4 w-4 text-emerald-400" />
-              Predict Next Over
+              <Target className="h-4 w-4 shrink-0 text-emerald-400" />
+              <span className="truncate">Predict Next Over</span>
             </h2>
             <p className="mt-0.5 text-[11px] text-emerald-200/60">
-              Exact bucket: <strong className="text-emerald-300">10 pts</strong> · Adjacent: <strong className="text-amber-300">3 pts</strong>
+              Exact: <strong className="text-emerald-300">10 pts</strong> · Adjacent: <strong className="text-amber-300">3 pts</strong>
             </p>
           </div>
           {!roundEnded && (
-            <span className="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300 tabular-nums">
+            <span className="shrink-0 whitespace-nowrap rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300 tabular-nums">
               Inn {targetInnings} · Ov {targetOver}
             </span>
           )}
         </div>
+        {!roundEnded && scoreboard && targetOver > scoreboard.currentOverNumber && (
+          <p className="mt-2 inline-flex items-center gap-1 rounded-lg border border-white/10 bg-black/30 px-2 py-0.5 text-[10px] text-emerald-200/65 tabular-nums">
+            <Lock className="h-2.5 w-2.5 text-amber-300" />
+            Over {scoreboard.currentOverNumber} locked (in progress)
+          </p>
+        )}
 
         {roundEnded ? (
           <div className="mt-3 flex items-center gap-2 rounded-xl border border-amber-400/25 bg-amber-500/10 p-3 text-xs text-amber-100">
