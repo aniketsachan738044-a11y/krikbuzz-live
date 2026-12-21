@@ -1,4 +1,5 @@
 import { Bell, BellOff, LogOut, Radio, Shield, User as UserIcon, Wifi, WifiOff, RefreshCw } from 'lucide-react';
+import { TiltCard3D } from './TiltCard3D';
 import type { ConnectionState } from '../lib/useLiveMatch';
 import type { MatchScoreboard, MatchView, User } from '../types';
 
@@ -161,27 +162,30 @@ export function ScoreboardHeader({
           </div>
         )}
 
-        {/* Broadcast Score Hero Strip */}
+        {/* Broadcast Score Hero Strip (3D interactive tilt glass card) */}
         {scoreboard && active && (
-          <div
-            className="mt-2.5 rounded-2xl border border-emerald-500/20 bg-gradient-to-r from-[#0d2219] via-[#10291e] to-[#0c1e26] p-3 shadow-lg sm:p-4"
-            aria-live="polite"
-            aria-atomic="false"
+          <TiltCard3D
+            maxTilt={3}
+            className="card-3d mt-2.5 rounded-2xl bg-gradient-to-r from-[#0e261c]/95 via-[#102e22]/95 to-[#0b212b]/95 p-3 sm:p-4"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              {/* Primary score */}
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-md bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold tracking-wide text-emerald-300">
-                    {active.battingShort}
-                  </span>
-                  <span className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-white tabular-nums sm:text-4xl">
-                    {active.runs}/{active.wickets}
-                  </span>
-                  <span className="text-sm font-semibold text-emerald-200/80 tabular-nums sm:text-base">
-                    ({active.overs} / {scoreboard.oversPerInnings} ov)
-                  </span>
-                </div>
+            <div aria-live="polite" aria-atomic="false">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                {/* Primary score */}
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="orb-3d rounded-md bg-gradient-to-br from-emerald-400 to-teal-500 px-2 py-0.5 text-[11px] font-extrabold tracking-wide text-emerald-950">
+                      {active.battingShort}
+                    </span>
+                    <span
+                      key={`${active.runs}-${active.wickets}`}
+                      className="animate-score-flip font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(52,211,153,0.35)] tabular-nums sm:text-4xl"
+                    >
+                      {active.runs}/{active.wickets}
+                    </span>
+                    <span className="text-sm font-semibold text-emerald-200/80 tabular-nums sm:text-base">
+                      ({active.overs} / {scoreboard.oversPerInnings} ov)
+                    </span>
+                  </div>
 
                 <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-emerald-100/75 tabular-nums">
                   <span>
@@ -254,7 +258,7 @@ export function ScoreboardHeader({
                   <span
                     key={rb.seq}
                     title={`Over ${rb.overDisplay}: ${rb.displayLabel}`}
-                    className={`inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full border px-1.5 text-[11px] font-bold shadow-sm tabular-nums ${ballBadgeClass(
+                    className={`orb-3d inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full border px-1.5 text-[11px] font-bold tabular-nums transition-transform hover:scale-110 ${ballBadgeClass(
                       rb.displayLabel,
                       rb.isWicket
                     )}`}
@@ -264,7 +268,8 @@ export function ScoreboardHeader({
                 ))}
               </div>
             )}
-          </div>
+            </div>
+          </TiltCard3D>
         )}
       </div>
     </header>

@@ -13,6 +13,7 @@ import { disableWicketPush, enableWicketPush, getCurrentPushSubscription } from 
 import { useLiveMatch } from './lib/useLiveMatch';
 import { ScoreboardHeader } from './components/ScoreboardHeader';
 import { BallFeed } from './components/BallFeed';
+import { StadiumStage3D } from './components/StadiumStage3D';
 import { PredictionsPanel } from './components/PredictionsPanel';
 import { ChatPanel } from './components/ChatPanel';
 import { AskPanel } from './components/AskPanel';
@@ -34,6 +35,7 @@ export default function App() {
   const [pushToast, setPushToast] = useState<string | null>(null);
 
   const live = useLiveMatch(matchId);
+  const latestBall = live.balls.length > 0 ? live.balls[live.balls.length - 1] : null;
 
   useEffect(() => {
     getCurrentPushSubscription().then((sub) => setPushEnabled(Boolean(sub)));
@@ -147,6 +149,7 @@ export default function App() {
             {/* Desktop 3-column Broadcast Command Centre */}
             <div className="hidden gap-5 lg:grid lg:grid-cols-12 lg:items-start">
               <div className="space-y-4 lg:col-span-5">
+                <StadiumStage3D latestBall={latestBall} scoreboard={live.scoreboard} />
                 <BallFeed
                   balls={live.balls}
                   scoreboard={live.scoreboard}
@@ -185,11 +188,14 @@ export default function App() {
             {/* Mobile single-column tabbed layout */}
             <div className="lg:hidden">
               {mobileTab === 'feed' && (
-                <BallFeed
-                  balls={live.balls}
-                  scoreboard={live.scoreboard}
-                  summaries={live.summaries}
-                />
+                <div className="space-y-4">
+                  <StadiumStage3D latestBall={latestBall} scoreboard={live.scoreboard} />
+                  <BallFeed
+                    balls={live.balls}
+                    scoreboard={live.scoreboard}
+                    summaries={live.summaries}
+                  />
+                </div>
               )}
               {mobileTab === 'predict' && (
                 <PredictionsPanel

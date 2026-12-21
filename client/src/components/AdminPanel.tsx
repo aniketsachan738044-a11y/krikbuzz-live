@@ -46,7 +46,7 @@ export function AdminPanel({ matchId, user, onRequireAuth, onTestReplay }: Admin
   return (
     <section aria-label="Admin simulator and hub telemetry" className="space-y-4">
       {/* Live Hub Status */}
-      <div className="rounded-2xl border border-emerald-500/20 bg-[#0c1a14]/95 p-4">
+      <div className="card-3d rounded-2xl p-4">
         <h2 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-200">
           <Activity className="h-4 w-4 text-emerald-400" />
           Realtime Hub Status

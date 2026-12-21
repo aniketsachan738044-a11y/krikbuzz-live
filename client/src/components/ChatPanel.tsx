@@ -71,7 +71,7 @@ export function ChatPanel({
   return (
     <section
       aria-label="Live fan chat"
-      className="flex h-[520px] flex-col overflow-hidden rounded-2xl border border-emerald-500/20 bg-[#0c1a14]/95 shadow-lg lg:h-[460px]"
+      className="card-3d flex h-[520px] flex-col overflow-hidden rounded-2xl lg:h-[460px]"
     >
       <div className="flex items-center justify-between border-b border-emerald-500/15 px-4 py-2.5">
         <h2 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-200">

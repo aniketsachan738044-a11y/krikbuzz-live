@@ -105,14 +105,14 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
             feedBalls.map((ball, idx) => (
               <article
                 key={ball.seq}
-                className={`rounded-2xl border bg-[#0c1a14]/90 p-3 transition ${
-                  idx === 0 ? 'border-emerald-400/40 animate-ball-pop shadow-lg shadow-emerald-950/50' : 'border-emerald-500/12'
+                className={`card-3d card-3d-hover rounded-2xl p-3 ${
+                  idx === 0 ? '!border-emerald-400/50 animate-ball-pop' : ''
                 }`}
               >
                 <div className="flex items-start gap-3">
                   <div className="flex flex-col items-center gap-1">
                     <span
-                      className={`inline-flex h-9 min-w-9 items-center justify-center rounded-xl border px-1.5 text-xs font-extrabold tabular-nums ${outcomeStyle(ball)}`}
+                      className={`orb-3d inline-flex h-9 min-w-9 items-center justify-center rounded-full border px-1.5 text-xs font-extrabold tabular-nums transition-transform hover:scale-110 ${outcomeStyle(ball)}`}
                     >
                       {ball.displayLabel}
                     </span>

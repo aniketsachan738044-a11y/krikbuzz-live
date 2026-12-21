@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Award, CheckCircle2, Lock, Target, Loader2 } from 'lucide-react';
+import { TiltCard3D } from './TiltCard3D';
 import { api, ApiError } from '../lib/api';
 import type {
   LeaderboardEntry,
@@ -98,7 +99,7 @@ export function PredictionsPanel({
   return (
     <section aria-label="Over predictions and leaderboard" className="space-y-4">
       {/* Predictor Card */}
-      <div className="rounded-2xl border border-emerald-500/20 bg-[#0c1a14]/95 p-4 shadow-lg">
+      <TiltCard3D maxTilt={4} className="card-3d rounded-2xl p-4">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <h2 className="flex items-center gap-1.5 text-sm font-bold text-white">
@@ -163,7 +164,7 @@ export function PredictionsPanel({
               type="button"
               disabled={submitting}
               onClick={() => void submit()}
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-2.5 text-xs font-bold text-emerald-950 transition hover:bg-emerald-400 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+              className="btn-3d mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-emerald-400 to-emerald-500 py-2.5 text-xs font-extrabold text-emerald-950 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-emerald-300"
             >
               {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               {user ? `Lock Prediction (${selectedBucket} runs)` : 'Sign in to Predict'}
@@ -183,7 +184,7 @@ export function PredictionsPanel({
             {feedback.text}
           </div>
         )}
-      </div>
+      </TiltCard3D>
 
       {/* Live Leaderboard */}
       <div className="overflow-hidden rounded-2xl border border-emerald-500/15 bg-[#0c1a14]/90">

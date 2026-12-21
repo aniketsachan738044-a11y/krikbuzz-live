@@ -121,7 +121,7 @@ export function AskPanel({ matchId }: AskPanelProps) {
   return (
     <section
       aria-label="Ask the match AI"
-      className="flex flex-col overflow-hidden rounded-2xl border border-sky-500/20 bg-[#0c1a14]/95 shadow-lg"
+      className="card-3d flex flex-col overflow-hidden rounded-2xl !border-sky-500/25"
     >
       <div className="flex items-center justify-between border-b border-sky-500/15 bg-sky-500/5 px-4 py-2.5">
         <h2 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-200">
