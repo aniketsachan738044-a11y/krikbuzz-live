@@ -1,0 +1,250 @@
+import { Bell, BellOff, LogOut, Radio, Shield, User as UserIcon, Wifi, WifiOff, RefreshCw } from 'lucide-react';
+import type { ConnectionState } from '../lib/useLiveMatch';
+import type { MatchScoreboard, MatchView, User } from '../types';
+
+interface ScoreboardHeaderProps {
+  matches: MatchView[];
+  activeMatch: MatchView | null;
+  scoreboard: MatchScoreboard | null;
+  matchId: string;
+  onSelectMatch: (id: string) => void;
+  connection: ConnectionState;
+  lastSeq: number;
+  offlineSnapshotAt: string | null;
+  user: User | null;
+  onOpenAuth: () => void;
+  onLogout: () => void;
+  pushEnabled: boolean;
+  onTogglePush: () => void;
+}
+
+function ballBadgeClass(label: string, isWicket: boolean): string {
+  if (isWicket) return 'bg-red-500 text-white border-red-400 shadow-red-500/30';
+  if (label === '6') return 'bg-sky-500 text-slate-950 border-sky-300 shadow-sky-500/30';
+  if (label === '4') return 'bg-amber-400 text-slate-950 border-amber-200 shadow-amber-400/30';
+  if (label.startsWith('WD') || label.startsWith('NB')) return 'bg-violet-500/25 text-violet-200 border-violet-400/40';
+  if (label === '0') return 'bg-white/5 text-emerald-100/60 border-white/10';
+  return 'bg-emerald-500/20 text-emerald-200 border-emerald-400/35';
+}
+
+export function ScoreboardHeader({
+  matches,
+  activeMatch,
+  scoreboard,
+  matchId,
+  onSelectMatch,
+  connection,
+  lastSeq,
+  offlineSnapshotAt,
+  user,
+  onOpenAuth,
+  onLogout,
+  pushEnabled,
+  onTogglePush,
+}: ScoreboardHeaderProps) {
+  const active = scoreboard?.activeInnings;
+  const inn1 = scoreboard?.innings.find((i) => i.innings === 1);
+
+  return (
+    <header className="sticky top-0 z-30 border-b border-emerald-500/15 bg-[#07110d]/90 backdrop-blur-xl">
+      <div className="mx-auto max-w-7xl px-3 py-2.5 sm:px-6 sm:py-3">
+        {/* Top bar */}
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <img src="/icon.svg" alt="" className="h-8 w-8 shrink-0 rounded-xl shadow-md" />
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <h1 className="truncate font-[family-name:var(--font-display)] text-base font-bold tracking-tight text-white sm:text-lg">
+                  Krikbuzz <span className="text-emerald-400">Live</span>
+                </h1>
+                {connection === 'live' && (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-live-dot" />
+                    Live
+                  </span>
+                )}
+                {connection === 'reconnecting' && (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/35 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                    <RefreshCw className="h-2.5 w-2.5 animate-spin" />
+                    Syncing
+                  </span>
+                )}
+                {connection === 'offline' && (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-red-400/35 bg-red-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-red-200">
+                    <WifiOff className="h-2.5 w-2.5" />
+                    Offline
+                  </span>
+                )}
+              </div>
+              <p className="hidden truncate text-[11px] text-emerald-200/55 sm:block">
+                {activeMatch?.venue ?? 'Loading venue...'} · seq #{lastSeq}
+                {scoreboard ? ` · Match #${scoreboard.round}` : ''}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* Match selector */}
+            {matches.length > 1 && (
+              <label className="sr-only" htmlFor="match-selector">
+                Select match
+              </label>
+            )}
+            {matches.length > 1 && (
+              <select
+                id="match-selector"
+                value={matchId}
+                onChange={(e) => onSelectMatch(e.target.value)}
+                className="max-w-[125px] rounded-xl border border-emerald-500/20 bg-black/40 px-2.5 py-1.5 text-xs font-medium text-emerald-50 focus:border-emerald-400 focus:outline-none sm:max-w-[200px]"
+              >
+                {matches.map((m) => (
+                  <option key={m.id} value={m.id} className="bg-[#0c1a14]">
+                    {m.teamAShort} vs {m.teamBShort} ({m.status})
+                  </option>
+                ))}
+              </select>
+            )}
+
+            <button
+              type="button"
+              onClick={onTogglePush}
+              title={pushEnabled ? 'Disable wicket push alerts' : 'Enable wicket push alerts'}
+              aria-label={pushEnabled ? 'Disable wicket push alerts' : 'Enable wicket push alerts'}
+              className={`rounded-xl border p-2 transition focus:outline-none focus:ring-2 focus:ring-emerald-400 ${
+                pushEnabled
+                  ? 'border-emerald-400/40 bg-emerald-500/20 text-emerald-300'
+                  : 'border-emerald-500/20 bg-black/35 text-emerald-200/70 hover:text-white'
+              }`}
+            >
+              {pushEnabled ? <Bell className="h-4 w-4" /> : <BellOff className="h-4 w-4" />}
+            </button>
+
+            {user ? (
+              <div className="flex items-center gap-1.5">
+                <span className="hidden items-center gap-1.5 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-emerald-100 md:inline-flex">
+                  {user.role === 'admin' ? (
+                    <Shield className="h-3.5 w-3.5 text-amber-400" />
+                  ) : (
+                    <UserIcon className="h-3.5 w-3.5 text-emerald-400" />
+                  )}
+                  {user.name}
+                </span>
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  aria-label="Sign out"
+                  title="Sign out"
+                  className="rounded-xl border border-emerald-500/20 bg-black/35 p-2 text-emerald-200/70 transition hover:border-red-400/40 hover:text-red-200 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                >
+                  <LogOut className="h-4 w-4" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={onOpenAuth}
+                className="rounded-xl bg-emerald-500 px-3 py-1.5 text-xs font-bold text-emerald-950 transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+              >
+                Sign in
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Offline PWA snapshot banner */}
+        {offlineSnapshotAt && (
+          <div className="mt-2 flex items-center gap-2 rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-100">
+            <WifiOff className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+            <span>
+              Showing cached offline scorecard from {new Date(offlineSnapshotAt).toLocaleTimeString()}. Reconnecting automatically…
+            </span>
+          </div>
+        )}
+
+        {/* Broadcast Score Hero Strip */}
+        {scoreboard && active && (
+          <div
+            className="mt-2.5 rounded-2xl border border-emerald-500/20 bg-gradient-to-r from-[#0d2219] via-[#10291e] to-[#0c1e26] p-3 shadow-lg sm:p-4"
+            aria-live="polite"
+            aria-atomic="false"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              {/* Primary score */}
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-md bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold tracking-wide text-emerald-300">
+                    {active.battingShort}
+                  </span>
+                  <span className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-white tabular-nums sm:text-4xl">
+                    {active.runs}/{active.wickets}
+                  </span>
+                  <span className="text-sm font-semibold text-emerald-200/80 tabular-nums sm:text-base">
+                    ({active.overs} / {scoreboard.oversPerInnings} ov)
+                  </span>
+                </div>
+
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-emerald-100/75 tabular-nums">
+                  <span>
+                    CRR <strong className="text-white">{active.runRate.toFixed(2)}</strong>
+                  </span>
+                  {active.innings === 2 && inn1 && (
+                    <span>
+                      {inn1.battingShort} <strong className="text-white">{inn1.runs}/{inn1.wickets}</strong> ({inn1.overs})
+                    </span>
+                  )}
+                  {scoreboard.target !== null && active.innings === 2 && active.requiredRuns !== null && !active.completed && (
+                    <span className="text-amber-300">
+                      Need <strong>{active.requiredRuns}</strong> off <strong>{active.requiredBalls}</strong> (RRR {active.requiredRunRate ?? 0})
+                    </span>
+                  )}
+                  {scoreboard.resultText && (
+                    <span className="rounded-full bg-amber-400/20 px-2 py-0.5 text-[11px] font-semibold text-amber-200">
+                      {scoreboard.resultText}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {/* Active matchup compact chip */}
+              <div className="flex flex-col items-end gap-1 text-right text-xs">
+                {active.striker && (
+                  <div className="flex items-center gap-2 text-emerald-50">
+                    <Radio className="h-3 w-3 text-emerald-400" />
+                    <span className="font-semibold">{active.striker}*</span>
+                    <span className="text-emerald-200/55">vs</span>
+                    <span className="text-emerald-100/85">{active.currentBowler}</span>
+                  </div>
+                )}
+                <div className="flex items-center gap-1.5 text-[11px] text-emerald-200/60 tabular-nums">
+                  <Wifi className="h-3 w-3 text-emerald-400/80" />
+                  <span>4s: {active.fours} · 6s: {active.sixes} · Ext: {active.extras}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Recent balls ticker strip */}
+            {active.recentBalls.length > 0 && (
+              <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                <span className="mr-1 shrink-0 text-[10px] font-semibold uppercase tracking-wider text-emerald-200/50">
+                  Recent
+                </span>
+                {active.recentBalls.map((rb) => (
+                  <span
+                    key={rb.seq}
+                    title={`Over ${rb.overDisplay}: ${rb.displayLabel}`}
+                    className={`inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full border px-1.5 text-[11px] font-bold shadow-sm tabular-nums ${ballBadgeClass(
+                      rb.displayLabel,
+                      rb.isWicket
+                    )}`}
+                  >
+                    {rb.displayLabel}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </header>
+  );
+}
