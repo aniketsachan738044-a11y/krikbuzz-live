@@ -231,8 +231,14 @@ html[data-mode="light"] .animate-banner-pop * {
   color: #ffffff !important;
 }
 html[data-mode="light"] .orb-3d.bg-amber-400,
-html[data-mode="light"] .orb-3d.bg-sky-500 {
+html[data-mode="light"] .orb-3d.bg-sky-500,
+html[data-mode="light"] .bg-amber-400 {
   color: #0f172a !important;
+}
+html[data-mode="light"] .orb-3d.bg-violet-500\/25 {
+  background-color: #ede9fe !important;
+  border-color: #c4b5fd !important;
+  color: #5b21b6 !important;
 }
 
 html[data-mode="light"] .text-zinc-300 { color: #334155; }
@@ -250,26 +256,90 @@ html[data-mode="light"] .text-red-200,
 html[data-mode="light"] .text-red-300 { color: #b91c1c; }
 html[data-mode="light"] .text-violet-200 { color: #6d28d9; }
 
+/* Convert remaining dark Tailwind arbitrary surfaces to frosted white cards in light mode */
+html[data-mode="light"] [class*="bg-[#141418]"],
+html[data-mode="light"] [class*="bg-[#18181c]"],
+html[data-mode="light"] [class*="bg-[#1c1c21]"],
+html[data-mode="light"] [class*="bg-[#121216]"] {
+  background: linear-gradient(155deg, var(--card-from) 0%, var(--card-to) 100%) !important;
+  border-color: var(--card-border) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 14px 32px -18px rgba(30, 41, 59, 0.2),
+    0 4px 14px -6px var(--card-glow);
+}
+
+/* Fix Innings Summary gradient in light mode (no muddy dark bottom-right corner) */
+html[data-mode="light"] article[class*="from-amber-500/10"] {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+  border-color: rgba(217, 119, 6, 0.35) !important;
+}
+html[data-mode="light"] article[class*="from-amber-500/10"] .text-white {
+  color: #451a03 !important;
+}
+html[data-mode="light"] article[class*="from-amber-500/10"] .text-amber-300,
+html[data-mode="light"] article[class*="from-amber-500/10"] .text-amber-200 {
+  color: #92400e !important;
+}
+
 /* Convert dark translucent sub-surfaces into airy tinted pills on light mode */
-html[data-mode="light"] .card-3d .bg-black\/35,
-html[data-mode="light"] .card-3d .bg-black\/40,
-html[data-mode="light"] .card-3d .bg-black\/45,
-html[data-mode="light"] header .bg-black\/35,
-html[data-mode="light"] header .bg-black\/40,
-html[data-mode="light"] .card-3d .bg-black\/20 {
-  background-color: rgba(15, 23, 42, 0.055);
+html[data-mode="light"] .bg-black\/20,
+html[data-mode="light"] .bg-black\/30,
+html[data-mode="light"] .bg-black\/35,
+html[data-mode="light"] .bg-black\/40,
+html[data-mode="light"] .bg-black\/45 {
+  background-color: rgba(15, 23, 42, 0.07) !important;
 }
-html[data-mode="light"] .card-3d .bg-white\/5,
-html[data-mode="light"] .card-3d .bg-white\/\[0\.04\],
-html[data-mode="light"] .card-3d .bg-white\/\[0\.07\],
-html[data-mode="light"] .card-3d .bg-white\/\[0\.08\] {
-  background-color: rgba(15, 23, 42, 0.05);
+html[data-mode="light"] .bg-white\/5,
+html[data-mode="light"] .bg-white\/\[0\.04\],
+html[data-mode="light"] .bg-white\/\[0\.07\],
+html[data-mode="light"] .bg-white\/\[0\.08\] {
+  background-color: rgba(15, 23, 42, 0.06);
 }
-html[data-mode="light"] .card-3d .bg-white\/10,
-html[data-mode="light"] .card-3d .bg-white\/15,
-html[data-mode="light"] .card-3d .bg-white\/20,
-html[data-mode="light"] header .bg-white\/10 {
+html[data-mode="light"] .bg-white\/10,
+html[data-mode="light"] .bg-white\/15,
+html[data-mode="light"] .bg-white\/20 {
   background-color: rgba(79, 70, 229, 0.11);
+}
+
+/* Fix Ask the Match sky-blue suggestion pills & labels in light mode */
+html[data-mode="light"] [class*="bg-sky-500/5"] {
+  background-color: #e0f2fe !important;
+  border-color: #7dd3fc !important;
+  color: #0369a1 !important;
+}
+html[data-mode="light"] [class*="bg-sky-500/5"]:hover {
+  background-color: #bae6fd !important;
+  color: #0c4a6e !important;
+}
+html[data-mode="light"] [class*="text-sky-100"],
+html[data-mode="light"] [class*="text-sky-200"],
+html[data-mode="light"] [class*="text-sky-300"] {
+  color: #0369a1 !important;
+}
+
+/* Keep hero team badge (IND/AUS) vibrant & dot-ball 0 orbs ultra-readable */
+html[data-mode="light"] header .orb-3d.rounded-md {
+  background-image: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 100%) !important;
+  color: #ffffff !important;
+}
+html[data-mode="light"] .orb-3d.bg-white\/5 {
+  background-color: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+html[data-mode="light"] .orb-3d.bg-white\/15,
+html[data-mode="light"] .orb-3d.bg-white\/20 {
+  background-color: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+  color: #1e1b4b !important;
+}
+
+/* Fix any remaining white/light text sitting on light surfaces */
+html[data-mode="light"] .text-white,
+html[data-mode="light"] .text-zinc-100,
+html[data-mode="light"] .text-zinc-200 {
+  color: #0f172a;
 }
 html[data-mode="light"] .bg-zinc-100 {
   background-color: var(--accent) !important;
