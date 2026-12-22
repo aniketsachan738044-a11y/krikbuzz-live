@@ -1,12 +1,12 @@
 import { motion } from 'motion/react';
 
-export type UiTheme = 'plasma' | 'copper' | 'aurora' | 'obsidian';
+export type UiTheme = 'sunrise' | 'sky' | 'lavender' | 'plasma';
 
-export const UI_THEMES: Array<{ id: UiTheme; label: string; swatch: string }> = [
-  { id: 'plasma', label: 'Plasma Indigo', swatch: 'linear-gradient(135deg, #7c3aed 0%, #f97316 100%)' },
-  { id: 'copper', label: 'Rose Copper', swatch: 'linear-gradient(135deg, #f43f5e 0%, #fdba74 100%)' },
-  { id: 'aurora', label: 'Cyber Aurora', swatch: 'linear-gradient(135deg, #e879f9 0%, #38bdf8 100%)' },
-  { id: 'obsidian', label: 'Obsidian', swatch: 'linear-gradient(135deg, #52525b 0%, #f4f4f5 100%)' },
+export const UI_THEMES: Array<{ id: UiTheme; label: string; mode: 'light' | 'dark'; swatch: string }> = [
+  { id: 'sunrise', label: 'Sunrise Pop (Bright)', mode: 'light', swatch: 'linear-gradient(135deg, #4f46e5 0%, #ff3e6c 55%, #ff922b 100%)' },
+  { id: 'sky', label: 'Electric Sky (Bright)', mode: 'light', swatch: 'linear-gradient(135deg, #0284c7 0%, #38bdf8 60%, #fde047 100%)' },
+  { id: 'lavender', label: 'Candy Violet (Bright)', mode: 'light', swatch: 'linear-gradient(135deg, #7c3aed 0%, #ec4899 100%)' },
+  { id: 'plasma', label: 'Plasma Night (Dark)', mode: 'dark', swatch: 'linear-gradient(135deg, #1e1b4b 0%, #7c3aed 55%, #f97316 100%)' },
 ];
 
 interface ThemeSwitcherProps {
@@ -15,15 +15,15 @@ interface ThemeSwitcherProps {
 }
 
 /**
- * Interactive live color theme switcher: morphs CSS variables, 3D pitch lighting,
- * rotating border beams, particles, and button accents smoothly on click.
+ * Interactive live color theme switcher: defaults to bright Sunrise Pop
+ * and morphs the entire 3D app across 3 vivid bright themes + 1 night mode.
  */
 export function ThemeSwitcher({ theme, onChange }: ThemeSwitcherProps) {
   return (
     <div
       role="group"
       aria-label="Color theme"
-      className="hidden items-center gap-1 rounded-xl border border-white/15 bg-black/40 p-1 sm:inline-flex"
+      className="inline-flex items-center gap-1 rounded-xl border border-white/15 bg-black/40 p-1"
     >
       {UI_THEMES.map((item) => {
         const active = theme === item.id;
@@ -41,11 +41,12 @@ export function ThemeSwitcher({ theme, onChange }: ThemeSwitcherProps) {
               <motion.span
                 layoutId="theme-ring"
                 transition={{ type: 'spring', stiffness: 450, damping: 28 }}
-                className="absolute -inset-[2px] rounded-full border-2 border-white shadow-[0_0_8px_rgba(255,255,255,0.6)]"
+                className="absolute -inset-[2px] rounded-full border-2 shadow-sm"
+                style={{ borderColor: 'var(--accent)' }}
               />
             )}
             <span
-              className="h-3.5 w-3.5 rounded-full"
+              className="h-3.5 w-3.5 rounded-full shadow-inner"
               style={{ background: item.swatch }}
             />
           </button>

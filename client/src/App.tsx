@@ -39,17 +39,18 @@ export default function App() {
   const [theme, setTheme] = useState<UiTheme>(() => {
     try {
       const saved = localStorage.getItem('krikbuzz_theme');
-      if (saved === 'plasma' || saved === 'copper' || saved === 'aurora' || saved === 'obsidian') {
+      if (saved === 'sunrise' || saved === 'sky' || saved === 'lavender' || saved === 'plasma') {
         return saved;
       }
     } catch {
       // ignore
     }
-    return 'plasma';
+    return 'sunrise';
   });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-mode', theme === 'plasma' ? 'dark' : 'light');
     try {
       localStorage.setItem('krikbuzz_theme', theme);
     } catch {
