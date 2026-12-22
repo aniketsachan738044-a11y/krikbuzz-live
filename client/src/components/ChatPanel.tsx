@@ -140,7 +140,7 @@ export function ChatPanel({
       )}
 
       {/* Quick reaction chips */}
-      <div className="flex gap-1.5 overflow-x-auto border-t border-white/10 px-3 pt-2">
+      <div className="flex flex-wrap gap-1.5 border-t border-white/10 px-3 pt-2">
         {QUICK_CHEERS.map((q) => (
           <button
             key={q}

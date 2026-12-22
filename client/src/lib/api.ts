@@ -132,6 +132,11 @@ export const api = {
       `/api/matches/${encodeURIComponent(id)}/balls?since=${since}`
     ),
 
+  getLatestBalls: (id: string, tail = 100) =>
+    request<{ balls: BallRecord[]; tail: number }>(
+      `/api/matches/${encodeURIComponent(id)}/balls?tail=${tail}`
+    ),
+
   getLeaderboard: (id: string) =>
     request<{ leaderboard: LeaderboardEntry[] }>(`/api/matches/${encodeURIComponent(id)}/leaderboard`),
 

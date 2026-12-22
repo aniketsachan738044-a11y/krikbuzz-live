@@ -6,6 +6,7 @@ import {
   getMatch,
   getRoundBalls,
   mapBallRow,
+  pruneOldDemoBalls,
 } from '../db/queries.js';
 import { computeMatchScoreboard, formatOvers } from '../cricket/scoreboard.js';
 import { scorePrediction } from '../cricket/predictions.js';
@@ -262,6 +263,12 @@ export class MatchSimulator {
         [nextRound, matchId]
       );
 
+      // Keep the forever-looping demo match lean (retain last 4 rounds) so free-tier DBs
+      // stay fast for weeks while keeping seq strictly monotonically increasing.
+      if (matchId === 'demo' && nextRound > 4) {
+        void pruneOldDemoBalls('demo', nextRound - 3).catch(() => {});
+      }
+
       const updated = await getMatch(matchId);
       const lastSeq = await getLastSeq(matchId);
       const scoreboard = computeMatchScoreboard(updated!, [], lastSeq);
@@ -319,6 +326,9 @@ export class MatchSimulator {
           [nextRound, matchId]
         );
         match = (await getMatch(matchId))!;
+        if (matchId === 'demo' && nextRound > 4) {
+          void pruneOldDemoBalls('demo', nextRound - 3).catch(() => {});
+        }
       }
 
       const roundBalls = await getRoundBalls(matchId, match.currentRound);

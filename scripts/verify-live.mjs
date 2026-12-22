@@ -94,8 +94,9 @@ async function main() {
     fail('GET /api/matches/demo/balls?since=0', `status=${ballsRes.status} count=${balls.length}`);
   }
 
-  // 5. WebSocket replay + live order
-  const since = Math.max(0, (balls[balls.length - 1]?.seq ?? 3) - 3);
+  // 5. WebSocket replay + live order (use the match's latest seq cursor so long-running matches test cleanly)
+  const latestSeq = demo?.scoreboard?.lastSeq ?? balls[balls.length - 1]?.seq ?? 3;
+  const since = Math.max(0, latestSeq - 3);
   try {
     const seqs = await new Promise((resolve, reject) => {
       const ws = new WebSocket(`${wsBase}/ws?matchId=demo&since=${since}`);

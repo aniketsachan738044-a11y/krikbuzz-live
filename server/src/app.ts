@@ -10,6 +10,7 @@ import {
   getChatHistory,
   getInningsSummaries,
   getLeaderboard,
+  getLatestMatchBalls,
   getMatch,
   getMatchBallsSince,
   getMatchScoreboard,
@@ -240,7 +241,7 @@ export function createApp() {
     }
   });
 
-  // Balls after seq (Required contract)
+  // Balls after seq (Required contract) + optional ?tail=N for fast UI initial load
   app.get('/api/matches/:id/balls', async (req, res, next) => {
     try {
       const match = await getMatch(paramId(req));
@@ -248,9 +249,21 @@ export function createApp() {
         res.status(404).json({ error: 'Match not found.' });
         return;
       }
+
+      if (req.query.tail !== undefined && req.query.tail !== '') {
+        const tail = Math.min(500, Math.max(1, Number(req.query.tail) || 100));
+        const balls = await getLatestMatchBalls(match.id, tail);
+        res.json({
+          matchId: match.id,
+          tail,
+          balls,
+        });
+        return;
+      }
+
       const sinceRaw = req.query.since;
       const since = sinceRaw !== undefined && sinceRaw !== '' ? Math.max(0, Math.floor(Number(sinceRaw) || 0)) : 0;
-      const limit = Math.min(1000, Math.max(1, Number(req.query.limit ?? 500) || 500));
+      const limit = Math.min(2000, Math.max(1, Number(req.query.limit ?? 500) || 500));
 
       const balls = await getMatchBallsSince(match.id, since, limit);
       res.json({

@@ -146,6 +146,14 @@ describe('Required API & WebSocket contract', () => {
       expect(seqs[i]).toBeGreaterThan(seqs[i - 1]);
     }
 
+    // ?tail=3 returns the latest 3 balls strictly in ascending seq order
+    const tailRes = await request(baseUrl).get('/api/matches/demo/balls?tail=3').expect(200);
+    expect(tailRes.body.balls.length).toBe(3);
+    const tailSeqs = tailRes.body.balls.map((b: { seq: number }) => b.seq);
+    expect(tailSeqs[2]).toBe(seqs[seqs.length - 1]);
+    expect(tailSeqs[1]).toBe(tailSeqs[2] - 1);
+    expect(tailSeqs[0]).toBe(tailSeqs[1] - 1);
+
     // Connect WebSocket with since=1 and verify EVERY missed ball arrives in order, then a live ball
     const receivedSeqs: number[] = [];
     let replayDone = false;

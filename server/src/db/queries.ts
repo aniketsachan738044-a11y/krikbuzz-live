@@ -100,6 +100,35 @@ export async function getMatchBallsSince(matchId: string, sinceSeq: number, limi
   return rows.map(mapBallRow);
 }
 
+export async function getLatestMatchBalls(matchId: string, limit = 100): Promise<BallRecord[]> {
+  const db = getDb();
+  const { rows } = await db.query(
+    `SELECT * FROM (
+       SELECT * FROM balls
+       WHERE match_id = $1
+       ORDER BY seq DESC
+       LIMIT $2
+     ) sub
+     ORDER BY seq ASC`,
+    [matchId, limit]
+  );
+  return rows.map(mapBallRow);
+}
+
+export async function pruneOldDemoBalls(matchId: string, keepFromRound: number): Promise<number> {
+  if (keepFromRound <= 1) return 0;
+  const db = getDb();
+  const res = await db.query(
+    `DELETE FROM balls WHERE match_id = $1 AND round < $2`,
+    [matchId, keepFromRound]
+  );
+  await db.query(
+    `DELETE FROM innings_summaries WHERE match_id = $1 AND round < $2`,
+    [matchId, keepFromRound]
+  );
+  return res.rowCount;
+}
+
 export async function getRoundBalls(matchId: string, round: number): Promise<BallRecord[]> {
   const db = getDb();
   const { rows } = await db.query(

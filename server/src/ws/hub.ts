@@ -158,26 +158,37 @@ export class RealtimeHub {
     // query the DB is captured in state.buffer instead of racing ahead of missed balls.
     try {
       const scoreboard = await getMatchScoreboard(matchId);
-      const missedBalls = await getMatchBallsSince(matchId, sinceSeq, 1000);
 
-      if (ws.readyState !== WebSocket.OPEN) {
-        this.removeClient(state);
-        return;
-      }
-
+      // Stream ALL missed balls strictly in ascending seq order (chunked to avoid gaps or huge queries)
       let replayedCount = 0;
-      for (const ball of missedBalls) {
-        if (ball.seq <= state.lastSentSeq) continue;
-        this.sendOne(ws, {
-          type: 'ball',
-          matchId,
-          seq: ball.seq,
-          ball,
-          scoreboard,
-          replay: true,
-        });
-        state.lastSentSeq = ball.seq;
-        replayedCount += 1;
+      let cursor = sinceSeq;
+      const CHUNK = 500;
+      const MAX_REPLAY = 5000;
+
+      while (replayedCount < MAX_REPLAY) {
+        const missedBalls = await getMatchBallsSince(matchId, cursor, CHUNK);
+        if (ws.readyState !== WebSocket.OPEN) {
+          this.removeClient(state);
+          return;
+        }
+        if (missedBalls.length === 0) break;
+
+        for (const ball of missedBalls) {
+          if (ball.seq <= state.lastSentSeq) continue;
+          this.sendOne(ws, {
+            type: 'ball',
+            matchId,
+            seq: ball.seq,
+            ball,
+            scoreboard,
+            replay: true,
+          });
+          state.lastSentSeq = ball.seq;
+          cursor = ball.seq;
+          replayedCount += 1;
+        }
+
+        if (missedBalls.length < CHUNK) break;
       }
 
       // Flush buffered live events that arrived during the async DB read, strictly deduped

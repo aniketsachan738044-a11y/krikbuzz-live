@@ -91,7 +91,7 @@ export function useLiveMatch(matchId: string): UseLiveMatchResult {
       const [matchListRes, detailRes, ballsRes, chatRes, lbRes] = await Promise.all([
         api.getMatches(),
         api.getMatch(matchId),
-        api.getBalls(matchId, 0),
+        api.getLatestBalls(matchId, 100),
         api.getChat(matchId),
         api.getLeaderboard(matchId),
       ]);
