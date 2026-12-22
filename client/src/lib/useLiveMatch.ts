@@ -32,12 +32,14 @@ interface UseLiveMatchResult {
 }
 
 function buildWsUrl(matchId: string, sinceSeq: number | null): string {
+  const configured = ((import.meta.env.VITE_WS_URL as string | undefined) ?? '').replace(/\/+$/, '');
   const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  const base = configured || `${proto}//${window.location.host}`;
   const params = new URLSearchParams({ matchId });
   if (sinceSeq !== null && sinceSeq >= 0) {
     params.set('since', String(sinceSeq));
   }
-  return `${proto}//${window.location.host}/ws?${params.toString()}`;
+  return `${base}/ws?${params.toString()}`;
 }
 
 export function useLiveMatch(matchId: string): UseLiveMatchResult {
