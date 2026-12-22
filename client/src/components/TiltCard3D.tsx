@@ -1,4 +1,11 @@
-import { useState, type ReactNode, type MouseEvent } from 'react';
+import type { ReactNode, MouseEvent } from 'react';
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 
 interface TiltCard3DProps {
   children: ReactNode;
@@ -7,57 +14,57 @@ interface TiltCard3DProps {
 }
 
 /**
- * Lightweight hardware-accelerated 3D glass card with subtle pointer-tracking
- * perspective tilt and specular radial light sheen.
+ * Spring-physics 3D tilt glass card powered by `motion` (from GEMINI.md).
+ * Tracks pointer position with smooth physical inertia and a specular spotlight sheen.
  */
 export function TiltCard3D({ children, className = '', maxTilt = 4.5 }: TiltCard3DProps) {
-  const [style, setStyle] = useState<{ rx: number; ry: number; gx: number; gy: number; active: boolean }>({
-    rx: 0,
-    ry: 0,
-    gx: 50,
-    gy: 50,
-    active: false,
-  });
+  const mouseX = useMotionValue(0.5);
+  const mouseY = useMotionValue(0.5);
+  const sheenOpacity = useMotionValue(0);
+
+  const smoothX = useSpring(mouseX, { stiffness: 260, damping: 24, mass: 0.4 });
+  const smoothY = useSpring(mouseY, { stiffness: 260, damping: 24, mass: 0.4 });
+  const smoothOpacity = useSpring(sheenOpacity, { stiffness: 220, damping: 26 });
+
+  const rotateX = useTransform(smoothY, [0, 1], [maxTilt, -maxTilt]);
+  const rotateY = useTransform(smoothX, [0, 1], [-maxTilt, maxTilt]);
+  const glowX = useTransform(smoothX, (v) => `${(v * 100).toFixed(1)}%`);
+  const glowY = useTransform(smoothY, (v) => `${(v * 100).toFixed(1)}%`);
+  const sheenBg = useMotionTemplate`radial-gradient(380px circle at ${glowX} ${glowY}, rgba(255, 255, 255, 0.14), transparent 58%)`;
 
   const handleMove = (e: MouseEvent<HTMLDivElement>) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    setStyle({
-      rx: (0.5 - py) * maxTilt * 2,
-      ry: (px - 0.5) * maxTilt * 2,
-      gx: px * 100,
-      gy: py * 100,
-      active: true,
-    });
+    mouseX.set((e.clientX - rect.left) / Math.max(1, rect.width));
+    mouseY.set((e.clientY - rect.top) / Math.max(1, rect.height));
+    sheenOpacity.set(1);
   };
 
   const handleLeave = () => {
-    setStyle((prev) => ({ ...prev, rx: 0, ry: 0, active: false }));
+    mouseX.set(0.5);
+    mouseY.set(0.5);
+    sheenOpacity.set(0);
   };
 
   return (
-    <div
+    <motion.div
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       className={`relative overflow-hidden ${className}`}
       style={{
-        transform: `perspective(1000px) rotateX(${style.rx.toFixed(2)}deg) rotateY(${style.ry.toFixed(2)}deg) translateZ(0)`,
-        transition: style.active ? 'transform 90ms ease-out' : 'transform 380ms cubic-bezier(0.16, 1, 0.3, 1)',
+        rotateX,
+        rotateY,
+        transformPerspective: 1050,
+        transformStyle: 'preserve-3d',
         willChange: 'transform',
       }}
     >
-      {/* Dynamic specular light sheen following cursor */}
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
-        style={{
-          opacity: style.active ? 1 : 0,
-          background: `radial-gradient(360px circle at ${style.gx}% ${style.gy}%, rgba(255, 255, 255, 0.12), transparent 60%)`,
-        }}
+        className="pointer-events-none absolute inset-0 z-10"
+        style={{ background: sheenBg, opacity: smoothOpacity }}
       />
       {children}
-    </div>
+    </motion.div>
   );
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Sparkles, Trophy, Flame } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import type { BallRecord, InningsSummary, MatchScoreboard } from '../types';
 
 interface BallFeedProps {
@@ -33,28 +34,25 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
       {/* Sub-navigation */}
       <div className="flex items-center justify-between gap-2">
         <div className="inline-flex rounded-xl border border-white/15 bg-black/35 p-1">
-          <button
-            type="button"
-            onClick={() => setSubTab('feed')}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-              subTab === 'feed'
-                ? 'bg-zinc-100 text-zinc-950'
-                : 'text-zinc-300 hover:text-white'
-            }`}
-          >
-            Ball-by-Ball
-          </button>
-          <button
-            type="button"
-            onClick={() => setSubTab('scorecard')}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-              subTab === 'scorecard'
-                ? 'bg-zinc-100 text-zinc-950'
-                : 'text-zinc-300 hover:text-white'
-            }`}
-          >
-            Full Scorecard
-          </button>
+          {(['feed', 'scorecard'] as const).map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setSubTab(tab)}
+              className={`relative rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                subTab === tab ? 'text-zinc-950' : 'text-zinc-300 hover:text-white'
+              }`}
+            >
+              {subTab === tab && (
+                <motion.span
+                  layoutId="feed-subtab-pill"
+                  transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                  className="absolute inset-0 rounded-lg bg-zinc-100"
+                />
+              )}
+              <span className="relative z-10">{tab === 'feed' ? 'Ball-by-Ball' : 'Full Scorecard'}</span>
+            </button>
+          ))}
         </div>
         <span className="text-[11px] text-zinc-400 tabular-nums">
           {feedBalls.length} balls loaded
@@ -102,13 +100,19 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
               </p>
             </div>
           ) : (
-            feedBalls.map((ball, idx) => (
-              <article
-                key={ball.seq}
-                className={`card-3d card-3d-hover rounded-2xl p-3 ${
-                  idx === 0 ? '!border-white/40 animate-ball-pop' : ''
-                }`}
-              >
+            <AnimatePresence initial={false}>
+              {feedBalls.map((ball, idx) => (
+                <motion.article
+                  key={ball.seq}
+                  layout
+                  initial={{ opacity: 0, y: -14, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  className={`card-3d card-3d-hover rounded-2xl p-3 ${
+                    idx === 0 ? '!border-white/40' : ''
+                  }`}
+                >
                 <div className="flex items-start gap-3">
                   <div className="flex flex-col items-center gap-1">
                     <span
@@ -146,8 +150,9 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
                     )}
                   </div>
                 </div>
-              </article>
-            ))
+              </motion.article>
+              ))}
+            </AnimatePresence>
           )}
         </div>
       ) : (

@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { Mic, MicOff, Send, ShieldCheck, ShieldOff, Sparkles, Loader2 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { api, ApiError } from '../lib/api';
 
 interface AskPanelProps {
@@ -121,7 +122,7 @@ export function AskPanel({ matchId }: AskPanelProps) {
   return (
     <section
       aria-label="Ask the match AI"
-      className="card-3d flex flex-col overflow-hidden rounded-2xl !border-sky-500/25"
+      className="card-3d border-beam flex flex-col overflow-hidden rounded-2xl !border-sky-500/25"
     >
       <div className="flex items-center justify-between border-b border-sky-500/15 bg-sky-500/5 px-4 py-2.5">
         <h2 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-200">
@@ -208,11 +209,17 @@ export function AskPanel({ matchId }: AskPanelProps) {
             Every answer is strictly verified against stored ball-by-ball stats — unanswerable questions are politely refused.
           </p>
         ) : (
-          turns.map((turn) => (
-            <article
-              key={turn.id}
-              className="rounded-xl border border-white/15 bg-black/35 p-3 text-xs"
-            >
+          <AnimatePresence initial={false}>
+            {turns.map((turn) => (
+              <motion.article
+                key={turn.id}
+                layout
+                initial={{ opacity: 0, y: -10, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 28 }}
+                className="rounded-xl border border-white/15 bg-black/35 p-3 text-xs"
+              >
               <p className="font-semibold text-sky-200">Q: {turn.question}</p>
               <p className="mt-1.5 leading-relaxed text-zinc-100">{turn.answer}</p>
               <div className="mt-2 flex items-center gap-2 text-[10px]">
@@ -228,8 +235,9 @@ export function AskPanel({ matchId }: AskPanelProps) {
                   </span>
                 )}
               </div>
-            </article>
-          ))
+              </motion.article>
+            ))}
+          </AnimatePresence>
         )}
       </div>
     </section>

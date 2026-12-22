@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { X, Shield, User as UserIcon, Loader2 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { api, ApiError } from '../lib/api';
 import type { User } from '../types';
 
@@ -17,7 +18,9 @@ export function AuthModal({ open, onClose, onSuccess }: AuthModalProps) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  if (!open) return null;
+  if (!open) {
+    return null;
+  }
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -55,13 +58,25 @@ export function AuthModal({ open, onClose, onSuccess }: AuthModalProps) {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="auth-modal-title"
-    >
-      <div className="w-full max-w-md rounded-2xl border border-white/25 bg-[#141418] p-6 shadow-2xl">
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="auth-modal-title"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92, y: 14 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 10 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+            className="card-3d border-beam w-full max-w-md rounded-2xl p-6 shadow-2xl"
+          >
         <div className="mb-5 flex items-center justify-between">
           <div>
             <h2 id="auth-modal-title" className="font-[family-name:var(--font-display)] text-xl font-bold text-white">
@@ -193,7 +208,9 @@ export function AuthModal({ open, onClose, onSuccess }: AuthModalProps) {
             </button>
           </div>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

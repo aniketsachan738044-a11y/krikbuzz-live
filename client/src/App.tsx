@@ -8,9 +8,11 @@ import {
   Target,
   AlertTriangle,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { clearAuth, getStoredUser, saveAuth } from './lib/api';
 import { disableWicketPush, enableWicketPush, getCurrentPushSubscription } from './lib/push';
 import { useLiveMatch } from './lib/useLiveMatch';
+import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { ScoreboardHeader } from './components/ScoreboardHeader';
 import { BallFeed } from './components/BallFeed';
 import { StadiumStage3D } from './components/StadiumStage3D';
@@ -36,6 +38,15 @@ export default function App() {
 
   const live = useLiveMatch(matchId);
   const latestBall = live.balls.length > 0 ? live.balls[live.balls.length - 1] : null;
+  const ambientPulseKind: 'six' | 'four' | 'wicket' | null = !latestBall
+    ? null
+    : latestBall.isWicket
+      ? 'wicket'
+      : latestBall.runsOffBat === 6
+        ? 'six'
+        : latestBall.runsOffBat === 4
+          ? 'four'
+          : null;
 
   useEffect(() => {
     getCurrentPushSubscription().then((sub) => setPushEnabled(Boolean(sub)));
@@ -73,7 +84,8 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen pb-20 lg:pb-8">
+    <div className="relative min-h-screen pb-20 lg:pb-8">
+      <AmbientBackdrop pulseKind={ambientPulseKind} pulseKey={latestBall?.seq ?? 0} />
       <ScoreboardHeader
         matches={live.matches}
         activeMatch={live.activeMatch}
@@ -92,32 +104,48 @@ export default function App() {
 
       {/* Live Alerts (Wicket assertive + Replay sync + Push status) */}
       <div className="fixed inset-x-0 top-2 z-50 mx-auto flex max-w-md flex-col gap-2 px-4 pointer-events-none">
-        {live.wicketAlert && (
-          <div
-            role="alert"
-            aria-live="assertive"
-            className="pointer-events-auto rounded-2xl border border-red-400/60 bg-red-600/95 px-4 py-3 text-center text-xs font-extrabold tracking-wide text-white shadow-2xl shadow-red-900/50 animate-ball-pop"
-          >
-            {live.wicketAlert}
-          </div>
-        )}
-        {live.replayToast && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="pointer-events-auto rounded-xl border border-white/40 bg-[#18181c]/95 px-4 py-2 text-center text-xs font-semibold text-zinc-400 shadow-xl"
-          >
-            {live.replayToast}
-          </div>
-        )}
-        {pushToast && (
-          <div
-            role="status"
-            className="pointer-events-auto rounded-xl border border-sky-400/40 bg-[#18181c]/95 px-4 py-2 text-center text-xs font-medium text-sky-100 shadow-xl"
-          >
-            {pushToast}
-          </div>
-        )}
+        <AnimatePresence>
+          {live.wicketAlert && (
+            <motion.div
+              key="wicket-alert"
+              initial={{ opacity: 0, y: -24, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -16, scale: 0.95 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+              role="alert"
+              aria-live="assertive"
+              className="pointer-events-auto rounded-2xl border border-red-400/60 bg-red-600/95 px-4 py-3 text-center text-xs font-extrabold tracking-wide text-white shadow-2xl shadow-red-900/50"
+            >
+              {live.wicketAlert}
+            </motion.div>
+          )}
+          {live.replayToast && (
+            <motion.div
+              key="replay-toast"
+              initial={{ opacity: 0, y: -16, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.95 }}
+              transition={{ type: 'spring', stiffness: 380, damping: 26 }}
+              role="status"
+              aria-live="polite"
+              className="pointer-events-auto rounded-xl border border-white/30 bg-[#18181c]/95 px-4 py-2 text-center text-xs font-semibold text-zinc-100 shadow-xl"
+            >
+              {live.replayToast}
+            </motion.div>
+          )}
+          {pushToast && (
+            <motion.div
+              key="push-toast"
+              initial={{ opacity: 0, y: -16, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.95 }}
+              role="status"
+              className="pointer-events-auto rounded-xl border border-sky-400/40 bg-[#18181c]/95 px-4 py-2 text-center text-xs font-medium text-sky-100 shadow-xl"
+            >
+              {pushToast}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Main Content */}
@@ -244,10 +272,17 @@ export default function App() {
                 type="button"
                 onClick={() => setMobileTab(item.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`flex flex-col items-center justify-center gap-0.5 py-2.5 text-[10px] font-semibold transition ${
+                className={`relative flex flex-col items-center justify-center gap-0.5 py-2.5 text-[10px] font-semibold transition ${
                   active ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
+                {active && (
+                  <motion.span
+                    layoutId="mobile-nav-indicator"
+                    transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                    className="absolute inset-x-3 top-0 h-[2px] rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.75)]"
+                  />
+                )}
                 <Icon className={`h-4 w-4 ${active ? 'scale-110' : ''}`} />
                 <span>{item.label}</span>
               </button>

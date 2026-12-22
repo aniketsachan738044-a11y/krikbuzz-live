@@ -1,4 +1,5 @@
 import { Bell, BellOff, LogOut, Radio, Shield, User as UserIcon, Wifi, WifiOff, RefreshCw } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { TiltCard3D } from './TiltCard3D';
 import type { ConnectionState } from '../lib/useLiveMatch';
 import type { MatchScoreboard, MatchView, User } from '../types';
@@ -45,6 +46,9 @@ export function ScoreboardHeader({
 }: ScoreboardHeaderProps) {
   const active = scoreboard?.activeInnings;
   const inn1 = scoreboard?.innings.find((i) => i.innings === 1);
+  const strikerStats = active?.striker ? active.batters.find((b) => b.name === active.striker) : undefined;
+  const nonStrikerStats = active?.nonStriker ? active.batters.find((b) => b.name === active.nonStriker) : undefined;
+  const bowlerStats = active?.currentBowler ? active.bowlers.find((bw) => bw.name === active.currentBowler) : undefined;
 
   return (
     <header className="sticky top-0 z-30 border-b border-white/15 bg-[#0a0a0c]/90 backdrop-blur-xl">
@@ -162,11 +166,11 @@ export function ScoreboardHeader({
           </div>
         )}
 
-        {/* Broadcast Score Hero Strip (3D interactive tilt glass card) */}
+        {/* Broadcast Score Hero Strip (3D interactive tilt glass card + border beam) */}
         {scoreboard && active && (
           <TiltCard3D
-            maxTilt={3}
-            className="card-3d mt-2.5 rounded-2xl bg-gradient-to-r from-[#1c1c21]/95 via-[#141418]/95 to-[#121216]/95 p-3 sm:p-4"
+            maxTilt={2.8}
+            className="card-3d border-beam mt-2.5 rounded-2xl bg-gradient-to-r from-[#1c1c21]/95 via-[#141418]/95 to-[#121216]/95 p-3 sm:p-4"
           >
             <div aria-live="polite" aria-atomic="false">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -176,12 +180,20 @@ export function ScoreboardHeader({
                     <span className="orb-3d rounded-md bg-gradient-to-br from-white to-zinc-200 px-2 py-0.5 text-[11px] font-extrabold tracking-wide text-zinc-950">
                       {active.battingShort}
                     </span>
-                    <span
-                      key={`${active.runs}-${active.wickets}`}
-                      className="animate-score-flip font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.22)] tabular-nums sm:text-4xl"
-                    >
-                      {active.runs}/{active.wickets}
-                    </span>
+                    <div className="relative inline-flex overflow-hidden">
+                      <AnimatePresence mode="popLayout" initial={false}>
+                        <motion.span
+                          key={`${active.runs}-${active.wickets}`}
+                          initial={{ y: -20, opacity: 0, scale: 0.92 }}
+                          animate={{ y: 0, opacity: 1, scale: 1 }}
+                          exit={{ y: 20, opacity: 0, scale: 0.92 }}
+                          transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+                          className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.22)] tabular-nums sm:text-4xl"
+                        >
+                          {active.runs}/{active.wickets}
+                        </motion.span>
+                      </AnimatePresence>
+                    </div>
                     <span className="text-sm font-semibold text-zinc-200 tabular-nums sm:text-base">
                       ({active.overs} / {scoreboard.oversPerInnings} ov)
                     </span>
@@ -209,14 +221,33 @@ export function ScoreboardHeader({
                 </div>
               </div>
 
-              {/* Active matchup compact chip */}
+              {/* Active matchup compact chip with LIVE batter/bowler figures */}
               <div className="flex flex-col items-end gap-1 text-right text-xs">
                 {active.striker && (
-                  <div className="flex items-center gap-2 text-zinc-100">
-                    <Radio className="h-3 w-3 text-white" />
-                    <span className="font-semibold">{active.striker}*</span>
-                    <span className="text-zinc-400">vs</span>
-                    <span className="text-zinc-200">{active.currentBowler}</span>
+                  <div className="flex flex-wrap items-center justify-end gap-x-2 gap-y-0.5 text-zinc-100 tabular-nums">
+                    <Radio className="h-3 w-3 shrink-0 text-red-400 animate-live-dot" />
+                    <span className="font-semibold">
+                      {active.striker}*{' '}
+                      {strikerStats && (
+                        <span className="font-normal text-zinc-300">
+                          {strikerStats.runs}({strikerStats.balls})
+                        </span>
+                      )}
+                    </span>
+                    {nonStrikerStats && active.nonStriker && !nonStrikerStats.out && (
+                      <span className="hidden text-zinc-400 sm:inline">
+                        · {active.nonStriker} {nonStrikerStats.runs}({nonStrikerStats.balls})
+                      </span>
+                    )}
+                    <span className="text-zinc-500">vs</span>
+                    <span className="text-zinc-200">
+                      {active.currentBowler}
+                      {bowlerStats && (
+                        <span className="ml-1 text-zinc-400">
+                          {bowlerStats.wickets}/{bowlerStats.runs} ({bowlerStats.overs})
+                        </span>
+                      )}
+                    </span>
                   </div>
                 )}
                 <div className="flex items-center gap-1.5 text-[11px] text-zinc-400 tabular-nums">

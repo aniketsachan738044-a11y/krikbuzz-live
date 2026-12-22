@@ -1,5 +1,7 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { RotateCcw, Eye, Sparkles } from 'lucide-react';
+import { motion } from 'motion/react';
+import { CelebrationBurst } from './CelebrationBurst';
 import type { BallRecord, MatchScoreboard } from '../types';
 
 type CameraMode = 'broadcast' | 'topdown' | 'stump';
@@ -171,13 +173,18 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
                 key={mode}
                 type="button"
                 onClick={() => setCamera(mode)}
-                className={`rounded-lg px-2 py-1 text-[10px] font-semibold transition ${
-                  camera === mode
-                    ? 'bg-zinc-100 text-zinc-950 shadow-sm'
-                    : 'text-zinc-300 hover:text-white'
+                className={`relative rounded-lg px-2 py-1 text-[10px] font-semibold transition-colors ${
+                  camera === mode ? 'text-zinc-950' : 'text-zinc-300 hover:text-white'
                 }`}
               >
-                {CAMERA_PRESETS[mode].label}
+                {camera === mode && (
+                  <motion.span
+                    layoutId="camera-preset-pill"
+                    transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                    className="absolute inset-0 rounded-lg bg-zinc-100 shadow-sm"
+                  />
+                )}
+                <span className="relative z-10">{CAMERA_PRESETS[mode].label}</span>
               </button>
             ))}
           </div>
@@ -335,6 +342,12 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
             </svg>
           </div>
         </div>
+
+        {/* Celebration sparks canvas overlay on 4 / 6 / W */}
+        <CelebrationBurst
+          kind={showBurst && (traj.kind === 'six' || traj.kind === 'four' || traj.kind === 'wicket') ? traj.kind : null}
+          triggerKey={animKey}
+        />
 
         {/* Floating 3D celebration impact badge */}
         {showBurst && traj.badge && (

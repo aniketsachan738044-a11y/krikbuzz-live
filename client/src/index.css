@@ -27,6 +27,53 @@
   }
 }
 
+@keyframes borderBeamSpin {
+  0% { --beam-angle: 0deg; }
+  100% { --beam-angle: 360deg; }
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* React Bits / Vengeance UI inspired rotating specular border beam */
+.border-beam {
+  position: relative;
+}
+.border-beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 240deg,
+    rgba(255, 255, 255, 0.55) 315deg,
+    rgba(255, 255, 255, 0.1) 355deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: borderBeamSpin 7s linear infinite;
+  z-index: 15;
+}
+
+/* Subtle perspective grid under hero */
+.ambient-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 75% 80% at 50% 0%, rgba(0, 0, 0, 0.7), transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 0%, rgba(0, 0, 0, 0.7), transparent 75%);
+}
+
 /* 3D Glass Card Surface (Sleek Obsidian / Graphite / White rim) */
 .card-3d {
   background: linear-gradient(160deg, rgba(28, 28, 32, 0.90) 0%, rgba(15, 15, 18, 0.94) 100%);
@@ -197,6 +244,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .border-beam::before,
   .animate-ball-pop,
   .animate-score-flip,
   .animate-live-dot,
