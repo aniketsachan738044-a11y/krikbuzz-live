@@ -30,7 +30,7 @@ export function TiltCard3D({ children, className = '', maxTilt = 4.5 }: TiltCard
   const rotateY = useTransform(smoothX, [0, 1], [-maxTilt, maxTilt]);
   const glowX = useTransform(smoothX, (v) => `${(v * 100).toFixed(1)}%`);
   const glowY = useTransform(smoothY, (v) => `${(v * 100).toFixed(1)}%`);
-  const sheenBg = useMotionTemplate`radial-gradient(380px circle at ${glowX} ${glowY}, rgba(255, 255, 255, 0.14), transparent 58%)`;
+  const sheenBg = useMotionTemplate`radial-gradient(380px circle at ${glowX} ${glowY}, rgba(var(--sheen-rgb), 0.18), transparent 58%)`;
 
   const handleMove = (e: MouseEvent<HTMLDivElement>) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

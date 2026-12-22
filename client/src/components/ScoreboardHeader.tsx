@@ -1,5 +1,6 @@
 import { Bell, BellOff, LogOut, Radio, Shield, User as UserIcon, Wifi, WifiOff, RefreshCw } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { ThemeSwitcher, type UiTheme } from './ThemeSwitcher';
 import { TiltCard3D } from './TiltCard3D';
 import type { ConnectionState } from '../lib/useLiveMatch';
 import type { MatchScoreboard, MatchView, User } from '../types';
@@ -18,6 +19,8 @@ interface ScoreboardHeaderProps {
   onLogout: () => void;
   pushEnabled: boolean;
   onTogglePush: () => void;
+  theme: UiTheme;
+  onThemeChange: (t: UiTheme) => void;
 }
 
 function ballBadgeClass(label: string, isWicket: boolean): string {
@@ -43,6 +46,8 @@ export function ScoreboardHeader({
   onLogout,
   pushEnabled,
   onTogglePush,
+  theme,
+  onThemeChange,
 }: ScoreboardHeaderProps) {
   const active = scoreboard?.activeInnings;
   const inn1 = scoreboard?.innings.find((i) => i.innings === 1);
@@ -51,7 +56,7 @@ export function ScoreboardHeader({
   const bowlerStats = active?.currentBowler ? active.bowlers.find((bw) => bw.name === active.currentBowler) : undefined;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/15 bg-[#0a0a0c]/90 backdrop-blur-xl">
+    <header className="header-surface sticky top-0 z-30 border-b backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-3 py-2.5 sm:px-6 sm:py-3">
         {/* Top bar */}
         <div className="flex items-center justify-between gap-2">
@@ -89,6 +94,7 @@ export function ScoreboardHeader({
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
+            <ThemeSwitcher theme={theme} onChange={onThemeChange} />
             {/* Match selector */}
             {matches.length > 1 && (
               <label className="sr-only" htmlFor="match-selector">
@@ -148,7 +154,7 @@ export function ScoreboardHeader({
               <button
                 type="button"
                 onClick={onOpenAuth}
-                className="rounded-xl bg-zinc-100 px-3 py-1.5 text-xs font-bold text-zinc-950 transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-300"
+                className="btn-3d rounded-xl px-3 py-1.5 text-xs font-extrabold focus:outline-none focus:ring-2 focus:ring-white/60"
               >
                 Sign in
               </button>
@@ -170,7 +176,7 @@ export function ScoreboardHeader({
         {scoreboard && active && (
           <TiltCard3D
             maxTilt={2.8}
-            className="card-3d border-beam mt-2.5 rounded-2xl bg-gradient-to-r from-[#1c1c21]/95 via-[#141418]/95 to-[#121216]/95 p-3 sm:p-4"
+            className="card-3d border-beam mt-2.5 rounded-2xl p-3 sm:p-4"
           >
             <div aria-live="polite" aria-atomic="false">
               <div className="flex flex-wrap items-center justify-between gap-3">

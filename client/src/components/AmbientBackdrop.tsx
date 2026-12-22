@@ -84,7 +84,9 @@ export function AmbientBackdrop({ pulseKind = null, pulseKey = 0 }: AmbientBackd
         pulseRef.current.alpha *= 0.94;
       }
 
-      // Soft depth particles drifting upward with gentle 3D cursor parallax
+      // Soft depth particles drifting upward with gentle 3D cursor parallax (theme-aware!)
+      const particleRgb =
+        getComputedStyle(document.documentElement).getPropertyValue('--particle-rgb').trim() || '196, 181, 253';
       for (const p of particles) {
         p.y -= p.vy;
         if (p.y < -0.02) p.y = 1.02;
@@ -94,7 +96,7 @@ export function AmbientBackdrop({ pulseKind = null, pulseKey = 0 }: AmbientBackd
 
         ctx.beginPath();
         ctx.arc(px, py, p.r * p.z, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(244, 244, 245, ${p.a * p.z})`;
+        ctx.fillStyle = `rgba(${particleRgb}, ${p.a * p.z * 1.25})`;
         ctx.fill();
       }
 

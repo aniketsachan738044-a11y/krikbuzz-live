@@ -13,6 +13,7 @@ import { clearAuth, getStoredUser, saveAuth } from './lib/api';
 import { disableWicketPush, enableWicketPush, getCurrentPushSubscription } from './lib/push';
 import { useLiveMatch } from './lib/useLiveMatch';
 import { AmbientBackdrop } from './components/AmbientBackdrop';
+import type { UiTheme } from './components/ThemeSwitcher';
 import { ScoreboardHeader } from './components/ScoreboardHeader';
 import { BallFeed } from './components/BallFeed';
 import { StadiumStage3D } from './components/StadiumStage3D';
@@ -35,6 +36,26 @@ export default function App() {
   const [mobileTab, setMobileTab] = useState<MobileTab>('feed');
   const [pushEnabled, setPushEnabled] = useState(false);
   const [pushToast, setPushToast] = useState<string | null>(null);
+  const [theme, setTheme] = useState<UiTheme>(() => {
+    try {
+      const saved = localStorage.getItem('krikbuzz_theme');
+      if (saved === 'plasma' || saved === 'copper' || saved === 'aurora' || saved === 'obsidian') {
+        return saved;
+      }
+    } catch {
+      // ignore
+    }
+    return 'plasma';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('krikbuzz_theme', theme);
+    } catch {
+      // ignore
+    }
+  }, [theme]);
 
   const live = useLiveMatch(matchId);
   const currentRound = live.scoreboard?.round ?? 1;
@@ -102,6 +123,8 @@ export default function App() {
         onLogout={handleLogout}
         pushEnabled={pushEnabled}
         onTogglePush={() => void handleTogglePush()}
+        theme={theme}
+        onThemeChange={setTheme}
       />
 
       {/* Live Alerts (Wicket assertive + Replay sync + Push status) */}
@@ -262,7 +285,7 @@ export default function App() {
       {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Primary navigation"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-white/20 bg-[#0a0a0c]/95 backdrop-blur-xl lg:hidden"
+        className="header-surface fixed inset-x-0 bottom-0 z-40 border-t backdrop-blur-xl lg:hidden"
       >
         <div className="grid grid-cols-5 px-1 pb-[env(safe-area-inset-bottom)]">
           {navItems.map((item) => {

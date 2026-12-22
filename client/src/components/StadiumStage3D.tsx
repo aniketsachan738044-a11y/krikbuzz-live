@@ -145,7 +145,7 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
         ? 'rgba(56, 189, 248, 0.35)'
         : traj.kind === 'four' && showBurst
           ? 'rgba(250, 204, 21, 0.32)'
-          : 'rgba(255, 255, 255, 0.14)';
+          : 'var(--pitch-glow)';
 
   return (
     <section
@@ -205,7 +205,7 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
       <div
         onMouseMove={onPointerMove}
         onMouseLeave={resetTilt}
-        className="stadium-perspective relative h-52 w-full overflow-hidden rounded-2xl border border-white/20 bg-gradient-to-b from-[#141417] via-[#0f0f12] to-[#08080a] sm:h-60 cursor-grab active:cursor-grabbing"
+        className="stadium-perspective relative h-52 w-full overflow-hidden rounded-2xl border border-white/15 bg-black/45 sm:h-60 cursor-grab active:cursor-grabbing"
         style={{
           boxShadow: `inset 0 0 65px ${accentGlow}`,
           transition: 'box-shadow 0.45s ease',
