@@ -37,7 +37,9 @@ export default function App() {
   const [pushToast, setPushToast] = useState<string | null>(null);
 
   const live = useLiveMatch(matchId);
-  const latestBall = live.balls.length > 0 ? live.balls[live.balls.length - 1] : null;
+  const currentRound = live.scoreboard?.round ?? 1;
+  const roundBalls = live.balls.filter((b) => b.round === currentRound);
+  const latestBall = roundBalls.length > 0 ? roundBalls[roundBalls.length - 1] : null;
   const ambientPulseKind: 'six' | 'four' | 'wicket' | null = !latestBall
     ? null
     : latestBall.isWicket
@@ -103,7 +105,7 @@ export default function App() {
       />
 
       {/* Live Alerts (Wicket assertive + Replay sync + Push status) */}
-      <div className="fixed inset-x-0 top-2 z-50 mx-auto flex max-w-md flex-col gap-2 px-4 pointer-events-none">
+      <div className="fixed inset-x-0 top-16 z-50 mx-auto flex max-w-md flex-col gap-2 px-4 pointer-events-none sm:top-3">
         <AnimatePresence>
           {live.wicketAlert && (
             <motion.div
