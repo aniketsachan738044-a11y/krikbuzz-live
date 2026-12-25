@@ -65,8 +65,16 @@ export function LegalModal({ doc, onClose }: LegalModalProps) {
                   <strong className="text-white">AI processing:</strong> When an external LLM key is enabled on the server, chat messages and match questions are sent strictly for moderation and grounded match Q&amp;A. We never send passwords or emails to AI providers.
                 </p>
                 <p>
-                  <strong className="text-white">Contact:</strong> For data deletion or privacy requests, contact{' '}
-                  <code>[REPLACE_WITH_CONTACT_EMAIL]</code>.
+                  <strong className="text-white">Contact:</strong> Open an issue on{' '}
+                  <a
+                    href="https://github.com/aniketsachan738044-a11y/krikbuzz-live/issues"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-sky-400 underline"
+                  >
+                    GitHub Issues
+                  </a>{' '}
+                  (add your support email before commercial launch).
                 </p>
               </div>
             ) : (
@@ -84,7 +92,16 @@ export function LegalModal({ doc, onClose }: LegalModalProps) {
                   <strong className="text-white">AI disclaimers:</strong> Match commentary and Q&amp;A answers are generated from stored ball-by-ball data with deterministic verification guardrails. Questions outside match data are refused.
                 </p>
                 <p>
-                  <strong className="text-white">Contact:</strong> <code>[REPLACE_WITH_CONTACT_EMAIL]</code>.
+                  <strong className="text-white">Contact:</strong>{' '}
+                  <a
+                    href="https://github.com/aniketsachan738044-a11y/krikbuzz-live/issues"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-sky-400 underline"
+                  >
+                    GitHub Issues
+                  </a>{' '}
+                  (add your support email before commercial launch).
                 </p>
               </div>
             )}

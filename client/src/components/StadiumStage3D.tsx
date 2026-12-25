@@ -179,6 +179,7 @@ export function StadiumStage3D({ latestBall, scoreboard }: StadiumStage3DProps) 
               >
                 {camera === mode && (
                   <motion.span
+                    initial={false}
                     layoutId="camera-preset-pill"
                     transition={{ type: 'spring', stiffness: 450, damping: 32 }}
                     className="absolute inset-0 rounded-lg bg-zinc-100 shadow-sm"

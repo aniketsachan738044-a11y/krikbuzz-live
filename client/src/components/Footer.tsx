@@ -32,7 +32,14 @@ export function Footer({ onOpenLegal }: FooterProps) {
           >
             Terms of Use
           </button>
-          <span className="text-zinc-500">Contact: [REPLACE_WITH_CONTACT_EMAIL]</span>
+          <a
+            href="https://github.com/aniketsachan738044-a11y/krikbuzz-live"
+            target="_blank"
+            rel="noreferrer"
+            className="transition hover:text-white focus:outline-none focus:underline"
+          >
+            GitHub
+          </a>
         </nav>
       </div>
     </footer>

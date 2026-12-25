@@ -45,6 +45,7 @@ export function BallFeed({ balls, scoreboard, summaries }: BallFeedProps) {
             >
               {subTab === tab && (
                 <motion.span
+                  initial={false}
                   layoutId="feed-subtab-pill"
                   transition={{ type: 'spring', stiffness: 450, damping: 32 }}
                   className="absolute inset-0 rounded-lg bg-zinc-100"

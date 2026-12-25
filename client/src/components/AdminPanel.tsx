@@ -85,37 +85,20 @@ export function AdminPanel({ matchId, user, onRequireAuth, onTestReplay }: Admin
         </button>
       </div>
 
-      {/* Admin Controls */}
-      <div className="rounded-2xl border border-amber-500/25 bg-[#141418]/95 p-4">
-        <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
-          <Shield className="h-4 w-4" />
-          Admin Match Simulator ({matchId})
-        </h3>
+      {/* Admin Controls — compact bar for fans, full controls only for admins */}
+      {user?.role === 'admin' ? (
+        <div className="card-3d rounded-2xl !border-amber-500/35 p-4">
+          <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
+            <Shield className="h-4 w-4" />
+            Admin Match Simulator ({matchId})
+          </h3>
 
-        {!user ? (
-          <div className="mt-3 space-y-2 text-xs text-zinc-200">
-            <p>
-              <code>POST /api/matches/{matchId}/simulate</code> is enforced as admin-only on the server (HTTP 401/403).
-            </p>
-            <button
-              type="button"
-              onClick={onRequireAuth}
-              className="rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-300"
-            >
-              Sign in as Admin
-            </button>
-          </div>
-        ) : user.role !== 'admin' ? (
-          <p className="mt-2.5 rounded-xl border border-red-400/30 bg-red-500/10 p-3 text-xs text-red-200">
-            Signed in as <strong>{user.name}</strong> (role: <code>fan</code>). Admin role is required to control the simulator.
-          </p>
-        ) : (
           <div className="mt-3 grid grid-cols-2 gap-2">
             <button
               type="button"
               disabled={busy}
               onClick={() => void runAction({ action: 'ball', count: 1 }, '+1 Ball')}
-              className="flex items-center justify-center gap-1.5 rounded-xl bg-zinc-100 px-3 py-2.5 text-xs font-bold text-zinc-950 hover:bg-white disabled:opacity-60"
+              className="btn-3d flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold disabled:opacity-60"
             >
               {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Zap className="h-3.5 w-3.5" />}
               +1 Ball
@@ -124,7 +107,7 @@ export function AdminPanel({ matchId, user, onRequireAuth, onTestReplay }: Admin
               type="button"
               disabled={busy}
               onClick={() => void runAction({ action: 'ball', count: 6 }, '+6 Balls')}
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-white/35 bg-white/10 px-3 py-2.5 text-xs font-bold text-zinc-400 hover:bg-white/20 disabled:opacity-60"
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-white/30 bg-white/10 px-3 py-2.5 text-xs font-bold text-zinc-200 hover:bg-white/20 disabled:opacity-60"
             >
               +1 Over (6 Balls)
             </button>
@@ -153,21 +136,37 @@ export function AdminPanel({ matchId, user, onRequireAuth, onTestReplay }: Admin
               <RotateCcw className="h-3.5 w-3.5" /> Start New Match Round
             </button>
           </div>
-        )}
 
-        {msg && (
-          <p
-            role="alert"
-            className={`mt-2.5 rounded-xl px-3 py-2 text-xs ${
-              msg.kind === 'ok'
-                ? 'border border-white/30 bg-white/[0.07] text-zinc-400'
-                : 'border border-red-400/30 bg-red-500/10 text-red-200'
-            }`}
-          >
-            {msg.text}
-          </p>
-        )}
-      </div>
+          {msg && (
+            <p
+              role="alert"
+              className={`mt-2.5 rounded-xl px-3 py-2 text-xs ${
+                msg.kind === 'ok'
+                  ? 'border border-white/30 bg-white/[0.07] text-zinc-200'
+                  : 'border border-red-400/30 bg-red-500/10 text-red-200'
+              }`}
+            >
+              {msg.text}
+            </p>
+          )}
+        </div>
+      ) : (
+        <div className="card-3d flex items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 text-[11px]">
+          <span className="flex items-center gap-1.5 text-zinc-400">
+            <Shield className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+            {user ? `Signed in as ${user.name} (fan)` : 'Admin simulator locked'}
+          </span>
+          {!user && (
+            <button
+              type="button"
+              onClick={onRequireAuth}
+              className="shrink-0 font-semibold text-sky-400 hover:underline"
+            >
+              Admin Login
+            </button>
+          )}
+        </div>
+      )}
     </section>
   );
 }
