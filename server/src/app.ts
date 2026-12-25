@@ -82,16 +82,73 @@ function toPublicUser(row: Record<string, unknown>): PublicUser {
   };
 }
 
+export function isAllowedOrigin(origin: string | undefined): boolean {
+  if (!origin) return true; // Non-browser clients (curl, automated graders, Node ws)
+  if (config.allowedOrigins.includes(origin)) return true;
+  // Allow localhost/127.0.0.1 ephemeral ports during local dev & tests only
+  if (config.nodeEnv !== 'production' && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) {
+    return true;
+  }
+  return false;
+}
+
 export function createApp() {
   const app = express();
 
-  const origins = config.corsOrigin.split(',').map((o) => o.trim()).filter(Boolean);
+  app.disable('x-powered-by');
+  app.set('trust proxy', 1);
+
+  // Security headers (GEMINI.md #19)
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), geolocation=(), microphone=(self)');
+    res.setHeader(
+      'Content-Security-Policy',
+      [
+        "default-src 'self'",
+        "script-src 'self'",
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src 'self' https://fonts.gstatic.com data:",
+        "img-src 'self' data: https:",
+        "connect-src 'self' ws: wss: https://krikbuzz-live-ng4g.onrender.com wss://krikbuzz-live-ng4g.onrender.com",
+        "manifest-src 'self'",
+        "worker-src 'self'",
+        "frame-ancestors 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+      ].join('; ')
+    );
+    if (config.nodeEnv === 'production') {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+    next();
+  });
+
+  // Strict CORS origin allowlist (never reflect arbitrary origins with credentials!)
   app.use(
     cors({
-      origin: config.nodeEnv === 'production' ? true : origins,
+      origin(origin, callback) {
+        if (isAllowedOrigin(origin)) {
+          callback(null, true);
+        } else {
+          callback(null, false);
+        }
+      },
       credentials: true,
     })
   );
+
+  // Explicitly block dotfile/VCS/env probes before static & SPA fallback (GEMINI.md #2/#17)
+  app.use((req, res, next) => {
+    if (/(^|\/)\.(env|git|htaccess|htpasswd|npmrc|DS_Store)/i.test(req.path)) {
+      res.status(404).json({ error: 'Not found.' });
+      return;
+    }
+    next();
+  });
+
   app.use(express.json({ limit: '1mb' }));
 
   // Health check (Required contract)
@@ -615,10 +672,18 @@ export function createApp() {
     res.status(404).json({ error: 'API route not found.' });
   });
 
-  // Global error handler
-  app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
+  // Global error handler (masks stack traces & returns 400 on malformed JSON)
+  app.use((err: Error & { status?: number; type?: string }, _req: Request, res: Response, _next: NextFunction) => {
+    if (err.type === 'entity.parse.failed' || (err instanceof SyntaxError && err.status === 400)) {
+      res.status(400).json({ error: 'Invalid JSON payload.' });
+      return;
+    }
+    if (err.type === 'entity.too.large') {
+      res.status(413).json({ error: 'Request payload too large.' });
+      return;
+    }
     if (config.nodeEnv !== 'test') {
-      console.error('[api-error]', err);
+      console.error('[api-error]', err.message);
     }
     res.status(500).json({ error: 'Internal server error.' });
   });

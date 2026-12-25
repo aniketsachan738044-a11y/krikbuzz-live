@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'krikbuzz-shell-v9';
-const DATA_CACHE = 'krikbuzz-data-v9';
+const SHELL_CACHE = 'krikbuzz-shell-v10';
+const DATA_CACHE = 'krikbuzz-data-v10';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

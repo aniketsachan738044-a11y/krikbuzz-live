@@ -35,12 +35,19 @@ export function signToken(user: Pick<PublicUser, 'id' | 'email' | 'name' | 'role
     role: user.role,
   };
   return jwt.sign(payload, config.jwtSecret, {
+    algorithm: 'HS256',
+    issuer: config.jwtIssuer,
+    audience: config.jwtAudience,
     expiresIn: config.jwtExpiresIn as jwt.SignOptions['expiresIn'],
   });
 }
 
 export function verifyToken(token: string): AuthTokenPayload {
-  return jwt.verify(token, config.jwtSecret) as AuthTokenPayload;
+  return jwt.verify(token, config.jwtSecret, {
+    algorithms: ['HS256'],
+    issuer: config.jwtIssuer,
+    audience: config.jwtAudience,
+  }) as AuthTokenPayload;
 }
 
 function extractBearer(req: Request): string | null {

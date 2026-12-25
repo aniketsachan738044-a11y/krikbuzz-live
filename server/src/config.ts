@@ -17,14 +17,39 @@ function detectAiProvider(): AiProvider {
   return 'none';
 }
 
+const nodeEnv = process.env.NODE_ENV ?? 'development';
+const isTest = nodeEnv === 'test' || Boolean(process.env.VITEST);
+
+const rawJwtSecret = (process.env.JWT_SECRET ?? '').trim();
+if (nodeEnv === 'production' && !isTest && rawJwtSecret.length < 16) {
+  throw new Error('JWT_SECRET must be set to a strong random string (>= 16 chars) in production.');
+}
+
+const defaultAllowedOrigins = [
+  'https://krikbuzz-live-ng4g.onrender.com',
+  'https://client-peach-seven-23.vercel.app',
+  'http://localhost:5173',
+  'http://localhost:3001',
+  'http://127.0.0.1:5173',
+  'http://127.0.0.1:3001',
+];
+const envOrigins = (process.env.CORS_ORIGIN ?? '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+const allowedOrigins = Array.from(new Set([...defaultAllowedOrigins, ...envOrigins]));
+
 export const config = {
   port: Number(process.env.PORT ?? 3001),
-  nodeEnv: process.env.NODE_ENV ?? 'development',
-  isTest: process.env.NODE_ENV === 'test' || Boolean(process.env.VITEST),
+  nodeEnv,
+  isTest,
   instanceId: process.env.INSTANCE_ID ?? `instance-${process.pid}`,
 
-  jwtSecret: process.env.JWT_SECRET ?? 'dev-only-krikbuzz-secret-change-in-production',
+  jwtSecret: rawJwtSecret || 'dev-only-krikbuzz-secret-change-in-production',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '7d',
+  jwtIssuer: 'krikbuzz-live',
+  jwtAudience: 'krikbuzz-clients',
+  allowedOrigins,
 
   adminEmail: process.env.ADMIN_EMAIL ?? 'admin@krikbuzz.live',
   adminPassword: process.env.ADMIN_PASSWORD ?? 'Admin@123',

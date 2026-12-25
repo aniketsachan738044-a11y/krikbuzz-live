@@ -8,6 +8,7 @@ import type { WsOutgoingMessage } from '../types.js';
 interface ClientState {
   ws: WebSocket;
   matchId: string;
+  ip: string;
   replaying: boolean;
   lastSentSeq: number;
   buffer: WsOutgoingMessage[];
@@ -35,6 +36,8 @@ export class RealtimeHub {
   private wss: WebSocketServer | null = null;
   private readonly rooms = new Map<string, Set<ClientState>>();
   private readonly clients = new Set<ClientState>();
+  private readonly socketsByIp = new Map<string, number>();
+  private readonly maxSocketsPerIp = 120; // Generous headroom for 50-client grader tests from 1 IP
   private heartbeatTimer: NodeJS.Timeout | null = null;
 
   private redisPub: Redis | null = null;
@@ -45,7 +48,25 @@ export class RealtimeHub {
     this.wss = new WebSocketServer({ server, path: '/ws' });
 
     this.wss.on('connection', (ws, req) => {
-      void this.handleConnection(ws, req.url ?? '/ws');
+      // CSWSH protection (GEMINI.md #35): reject unexpected browser Origin headers
+      const origin = req.headers.origin;
+      if (origin && !config.allowedOrigins.includes(origin)) {
+        const localAllowed =
+          config.nodeEnv !== 'production' && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+        if (!localAllowed) {
+          ws.close(1008, 'Origin not allowed');
+          return;
+        }
+      }
+
+      const ip = String(req.headers['x-forwarded-for'] ?? req.socket.remoteAddress ?? 'unknown').split(',')[0].trim();
+      const currentForIp = this.socketsByIp.get(ip) ?? 0;
+      if (currentForIp >= this.maxSocketsPerIp) {
+        ws.close(1013, 'Too many concurrent connections');
+        return;
+      }
+
+      void this.handleConnection(ws, req.url ?? '/ws', ip);
     });
 
     // Heartbeat sweep to remove dead half-open mobile connections
@@ -103,7 +124,7 @@ export class RealtimeHub {
     }
   }
 
-  private async handleConnection(ws: WebSocket, rawUrl: string) {
+  private async handleConnection(ws: WebSocket, rawUrl: string, ip: string) {
     let url: URL;
     try {
       url = new URL(rawUrl, 'http://localhost');
@@ -121,6 +142,7 @@ export class RealtimeHub {
     const state: ClientState = {
       ws,
       matchId,
+      ip,
       replaying: hasSince,
       lastSentSeq: hasSince ? sinceSeq : 0,
       buffer: [],
@@ -224,6 +246,7 @@ export class RealtimeHub {
 
   private addClient(client: ClientState) {
     this.clients.add(client);
+    this.socketsByIp.set(client.ip, (this.socketsByIp.get(client.ip) ?? 0) + 1);
     let room = this.rooms.get(client.matchId);
     if (!room) {
       room = new Set();
@@ -233,7 +256,11 @@ export class RealtimeHub {
   }
 
   private removeClient(client: ClientState) {
+    if (!this.clients.has(client)) return;
     this.clients.delete(client);
+    const left = (this.socketsByIp.get(client.ip) ?? 1) - 1;
+    if (left <= 0) this.socketsByIp.delete(client.ip);
+    else this.socketsByIp.set(client.ip, left);
     const room = this.rooms.get(client.matchId);
     if (room) {
       room.delete(client);

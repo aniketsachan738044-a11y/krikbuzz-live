@@ -22,6 +22,8 @@ import { ChatPanel } from './components/ChatPanel';
 import { AskPanel } from './components/AskPanel';
 import { AdminPanel } from './components/AdminPanel';
 import { AuthModal } from './components/AuthModal';
+import { Footer } from './components/Footer';
+import { LegalModal, type LegalDoc } from './components/LegalModal';
 import type { User } from './types';
 
 type MobileTab = 'feed' | 'predict' | 'chat' | 'ask' | 'admin';
@@ -33,7 +35,12 @@ export default function App() {
   });
   const [user, setUser] = useState<User | null>(() => getStoredUser());
   const [authOpen, setAuthOpen] = useState(false);
+  const [legalDoc, setLegalDoc] = useState<LegalDoc>(null);
   const [mobileTab, setMobileTab] = useState<MobileTab>('feed');
+  const isNotFound =
+    typeof window !== 'undefined' &&
+    window.location.pathname !== '/' &&
+    window.location.pathname !== '/index.html';
   const [pushEnabled, setPushEnabled] = useState(false);
   const [pushToast, setPushToast] = useState<string | null>(null);
   const [theme, setTheme] = useState<UiTheme>(() => {
@@ -176,7 +183,21 @@ export default function App() {
 
       {/* Main Content */}
       <main className="mx-auto max-w-7xl px-3 pt-4 sm:px-6">
-        {live.loading ? (
+        {isNotFound ? (
+          <section className="card-3d mx-auto my-12 max-w-md rounded-3xl p-8 text-center">
+            <p className="font-[family-name:var(--font-display)] text-5xl font-bold text-white">404</p>
+            <h2 className="mt-2 text-lg font-bold text-white">Bowled out — page not found</h2>
+            <p className="mt-1 text-xs text-zinc-400">
+              That route isn&apos;t on the scorecard. Jump right back to the live match centre!
+            </p>
+            <a
+              href="/"
+              className="btn-3d mt-5 inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-xs font-extrabold"
+            >
+              Back to Live Match
+            </a>
+          </section>
+        ) : live.loading ? (
           <div className="grid gap-4 lg:grid-cols-12" aria-busy="true" aria-label="Loading match data">
             <div className="h-64 animate-pulse rounded-2xl bg-white/[0.07] lg:col-span-5" />
             <div className="h-64 animate-pulse rounded-2xl bg-white/[0.07] lg:col-span-4" />
@@ -317,11 +338,15 @@ export default function App() {
         </div>
       </nav>
 
+      <Footer onOpenLegal={setLegalDoc} />
+
       <AuthModal
         open={authOpen}
         onClose={() => setAuthOpen(false)}
         onSuccess={handleAuthSuccess}
       />
+
+      <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />
     </div>
   );
 }
