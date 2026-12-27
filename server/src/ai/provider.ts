@@ -10,6 +10,22 @@ export interface LlmResponse {
   provider: string;
 }
 
+// Remember the first working Groq model so subsequent calls skip any 404/deprecated model.
+let activeGroqModel: string | null = null;
+const GROQ_FALLBACK_MODELS = [
+  'llama-3.3-70b-versatile',
+  'openai/gpt-oss-20b',
+  'openai/gpt-oss-120b',
+  'llama-3.1-8b-instant',
+];
+
+function getGroqCandidates(): string[] {
+  const ordered = activeGroqModel
+    ? [activeGroqModel, config.groqModel, ...GROQ_FALLBACK_MODELS]
+    : [config.groqModel, ...GROQ_FALLBACK_MODELS];
+  return Array.from(new Set(ordered.filter(Boolean)));
+}
+
 /**
  * Minimal fetch-based multi-provider LLM client (Groq, Gemini, OpenRouter).
  * Returns null if no API key is configured, the request times out, or the provider errors —
@@ -30,24 +46,43 @@ export async function callLlm(
 
   try {
     if (config.aiProvider === 'groq') {
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${config.groqApiKey}`,
-        },
-        body: JSON.stringify({
-          model: config.groqModel,
-          messages,
-          max_tokens: maxTokens,
-          temperature,
-        }),
-        signal: controller.signal,
-      });
-      if (!res.ok) return null;
-      const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
-      const text = data.choices?.[0]?.message?.content?.trim();
-      return text ? { text, provider: 'groq' } : null;
+      const candidates = getGroqCandidates();
+      for (const model of candidates) {
+        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${config.groqApiKey}`,
+          },
+          body: JSON.stringify({
+            model,
+            messages,
+            // Reasoning models (e.g. gpt-oss) share completion budget with reasoning tokens
+            max_tokens: model.startsWith('openai/gpt-oss') ? Math.max(maxTokens, 320) : maxTokens,
+            temperature,
+          }),
+          signal: controller.signal,
+        });
+
+        if (res.ok) {
+          const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
+          const text = data.choices?.[0]?.message?.content?.trim();
+          if (text) {
+            activeGroqModel = model;
+            return { text, provider: 'groq' };
+          }
+          continue;
+        }
+
+        if (!config.isTest) {
+          console.error(`[ai-error] groq model=${model} status=${res.status}`);
+        }
+        // Try next candidate only when model is unavailable/not found; stop on auth/rate errors
+        if (res.status !== 404 && res.status !== 400) {
+          return null;
+        }
+      }
+      return null;
     }
 
     if (config.aiProvider === 'openrouter') {
@@ -65,7 +100,12 @@ export async function callLlm(
         }),
         signal: controller.signal,
       });
-      if (!res.ok) return null;
+      if (!res.ok) {
+        if (!config.isTest) {
+          console.error(`[ai-error] openrouter model=${config.openrouterModel} status=${res.status}`);
+        }
+        return null;
+      }
       const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
       const text = data.choices?.[0]?.message?.content?.trim();
       return text ? { text, provider: 'openrouter' } : null;
@@ -92,7 +132,12 @@ export async function callLlm(
         }),
         signal: controller.signal,
       });
-      if (!res.ok) return null;
+      if (!res.ok) {
+        if (!config.isTest) {
+          console.error(`[ai-error] gemini model=${config.geminiModel} status=${res.status}`);
+        }
+        return null;
+      }
       const data = (await res.json()) as {
         candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
       };

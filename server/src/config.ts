@@ -68,7 +68,7 @@ export const config = {
 
   aiProvider: detectAiProvider(),
   groqApiKey: (process.env.GROQ_API_KEY ?? '').trim(),
-  groqModel: process.env.GROQ_MODEL ?? 'llama-3.1-8b-instant',
+  groqModel: process.env.GROQ_MODEL ?? 'llama-3.3-70b-versatile',
   geminiApiKey: (process.env.GEMINI_API_KEY ?? '').trim(),
   geminiModel: process.env.GEMINI_MODEL ?? 'gemini-2.0-flash',
   openrouterApiKey: (process.env.OPENROUTER_API_KEY ?? '').trim(),
